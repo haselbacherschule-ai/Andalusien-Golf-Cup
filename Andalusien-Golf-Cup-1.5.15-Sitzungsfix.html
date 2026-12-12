@@ -1,0 +1,1710 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123e31"><title>Andalusien Golf Cup 1.5.15 – Sitzungsfehler behoben</title><style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#19362c;background:#f4f6f2}*{box-sizing:border-box}body{margin:0}header{background:#123e31;color:white;padding:22px max(16px,calc((100vw - 1050px)/2))}h1{margin:4px 0;font-size:26px}header small{color:#d5c18b}.wrap{max-width:1050px;margin:auto;padding:16px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.tabs button,.btn{border:0;border-radius:9px;padding:11px 14px;background:#dce7df;color:#163e30;cursor:pointer;font-weight:650}.tabs button.active,.btn.primary{background:#126548;color:white}.btn.danger{background:#fee2e2;color:#991b1b}.panel{background:white;border:1px solid #dfe7df;border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 2px 8px #173f2b0a}h2{font-size:20px;margin:0 0 12px}h3{margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.muted{color:#65776b}.score{font-size:32px;font-weight:750}.blue{color:#2563eb}.red{color:#c72c38}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px 7px;text-align:left;border-bottom:1px solid #e8eee8}th{background:#f1f5f0}input,select,textarea{padding:9px;border:1px solid #b9c9bd;border-radius:8px;max-width:100%;font:inherit}input[type=number]{width:75px}input[type=file]{width:100%}label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.scroll{overflow:auto}.note{border-left:3px solid #b38b38;padding:8px 12px;background:#fff9e9;font-size:13px}.pill{display:inline-block;background:#e4efe9;padding:5px 9px;border-radius:20px;font-size:12px}.hide{display:none}.holes{min-width:830px}.holes input{width:49px;padding:6px}.holes td,.holes th{padding:5px}.foot{padding:18px;text-align:center;color:#718174;font-size:12px}@media(max-width:600px){h1{font-size:22px}.wrap{padding:10px}.panel{padding:12px}}
+
+/* Version 4.8: sichtbares, fühlbares Bedienfeedback auf PC und Mobilgerät. */
+button,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .09s ease,background-color .12s ease,box-shadow .12s ease,filter .12s ease;box-shadow:0 2px 0 rgba(0,0,0,.13);min-height:42px}
+button:active,.btn:active,button.pressed{transform:translateY(2px) scale(.97);filter:brightness(.86);box-shadow:inset 0 2px 5px rgba(0,0,0,.23)!important}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e6ac39;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+details.more-actions{margin:12px 0;border:1px solid #dfe7df;border-radius:10px;padding:10px 12px;background:#fafcf9}
+details.more-actions>summary{cursor:pointer;font-weight:700;color:#194b38;padding:5px 0;touch-action:manipulation}
+details.more-actions[open]>summary{margin-bottom:10px}
+.score-status{border-radius:8px;background:#edf6f0;padding:9px 11px;font-size:13px;margin:9px 0}
+.holes input:focus{background:#fff8df;border-color:#126548;box-shadow:0 0 0 2px #c5dfd1}
+@media(prefers-reduced-motion:reduce){button,.btn{transition:none}}
+</style><style> .agc-quick{display:flex;flex-wrap:wrap;gap:10px}.agc-quick .btn{min-height:44px}.agc-recap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.agc-recap-grid>div{background:#edf5ee;border-radius:10px;padding:12px;text-align:center}@media(max-width:600px){.agc-quick .btn{flex:1 1 44%}.agc-recap-grid{grid-template-columns:1fr}} </style><style id="agc-mobile-touch">
+/* Mobile-first touch controls: presentation only, no storage or scoring changes. */
+button,.btn,.tabs button{min-height:48px;touch-action:manipulation}
+.agc-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.agc-quick .btn{width:100%;min-width:0;white-space:normal;line-height:1.3;padding:13px 10px}
+@media(max-width:700px){
+ header{padding:16px 14px}header h1{font-size:23px}
+ .wrap{padding:10px}
+ .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tabs button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:12px 8px;line-height:1.25}
+ .agc-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .agc-quick .btn{min-height:56px;font-size:15px}
+ .panel{min-width:0;overflow-wrap:break-word}
+ .scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ input,select,textarea{font-size:16px;min-height:44px}
+ input[type=number]{width:68px}
+ .actions .btn,.actions button{min-height:48px}
+}
+@media(max-width:350px){.agc-quick{grid-template-columns:1fr}}
+</style>
+<style id="agc-print-fix">
+#agcPdfPreview[hidden]{display:none!important}
+.agc-print-report{background:#fff;color:#173b2a;padding:20px;border:1px solid #c8d8cf;border-radius:12px;overflow-x:auto;font:14px Arial,sans-serif}
+.agc-print-report h1{text-align:center;color:#17613c;font-size:23px}
+.agc-print-report h2{background:#e2f1e8;padding:9px;font-size:17px}
+.agc-print-report table{width:100%;border-collapse:collapse;margin-bottom:18px}
+.agc-print-report td,.agc-print-report th{border-bottom:1px solid #c8d8cf;padding:7px;text-align:left}
+.agc-print-report th{background:#edf4ee}
+.agc-print-report .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.agc-print-report .note{font-size:12px}
+@media(max-width:680px){.agc-print-report .two{grid-template-columns:1fr}.agc-print-report{padding:10px;font-size:12px}}
+@media print{
+ @page{size:A4 portrait;margin:11mm}
+ body:has(#agcPrintableReport) > *{display:none!important}
+ body:has(#agcPrintableReport) > #app{display:block!important}
+ body:has(#agcPrintableReport) *{visibility:hidden!important}
+ #agcPrintableReport,#agcPrintableReport *{visibility:visible!important}
+ #agcPrintableReport{position:absolute!important;left:0;top:0;width:100%!important;padding:0!important;border:0!important;overflow:visible!important;font-size:10px!important}
+ #agcPrintableReport .two{grid-template-columns:1fr 1fr!important}
+ #agcPrintableReport h1{font-size:19px}
+ #agcPrintableReport h2{font-size:13px}
+ #agcPrintableReport td,#agcPrintableReport th{padding:4px}
+}
+</style>
+<style id="agc-training-compact-scores">
+/* Only the OCR training score grids, never the normal tournament scorecard. */
+#ocrLiveTables section .holes {min-width:0!important;width:100%;table-layout:fixed}
+#ocrLiveTables section .holes th,#ocrLiveTables section .holes td{padding:3px 2px!important;text-align:center;font-size:12px}
+#ocrLiveTables section .holes input{width:100%!important;min-width:0!important;max-width:42px!important;min-height:32px!important;height:32px!important;padding:2px!important;font-size:14px!important;text-align:center;border-radius:5px}
+#ocrLiveTables section .scroll{overflow-x:auto}
+</style><style id="agc-scorecard-workflow">.agc-step{margin:9px 0 5px;font-size:13px;line-height:1.35;color:#234b3b}.agc-step strong{color:#115d43}.agc-recognize-action{margin:4px 0 8px}.agc-recognize-action .btn{width:100%;max-width:390px}@media(max-width:600px){.agc-step{margin:7px 0 4px}.agc-recognize-action .btn{max-width:none}}</style></head><body><header><small style="display:block;font-weight:800;font-size:15px;color:#ffffff;margin-bottom:8px">VERSION 1.5.15 · SITZUNGSFIX</small><small>⛳ COSTA DEL SOL</small><h1>Andalusien Golf Cup</h1><div>CÁDIZ 🔵 &nbsp; gegen &nbsp; 🔴 SEVILLA</div><small>6 Runden · 5 Teamtage · Einzel Best 5 aus 6</small><div style="font-size:12px;background:#fff3ce;color:#513900;padding:8px;margin:9px auto;max-width:680px;border-radius:6px">TESTVERSION: Cloud-Abgleich betrifft Lochscores. Matchplay-Paarungen, Teams und Turniereinstellungen sind nicht vollständig geräteübergreifend synchronisiert. Vor Gerätewechsel JSON-Sicherung erstellen.</div></header><main class="wrap"><nav class="tabs" id="tabs"></nav><section id="view"></section></main><footer class="foot">Version 1.5.15 · Sitzungsfix und OCR</footer><script type="application/json" id="golfDemoData">{"players": [{"id": 1, "name": "Stephan", "hcp": 13.9, "team": "Cadiz"}, {"id": 2, "name": "Tommy", "hcp": 9.9, "team": "Cadiz"}, {"id": 3, "name": "Thomas", "hcp": 10.6, "team": "Sevilla"}, {"id": 4, "name": "Thilo", "hcp": 19.9, "team": "Sevilla"}, {"id": 5, "name": "Ossi", "hcp": 18.6, "team": "Cadiz"}, {"id": 6, "name": "Siege", "hcp": 15.7, "team": "Sevilla"}, {"id": 7, "name": "Jens", "hcp": 5.7, "team": "Sevilla"}, {"id": 8, "name": "Ralph", "hcp": 11, "team": "Sevilla"}, {"id": 9, "name": "Frank", "hcp": 10, "team": "Cadiz"}, {"id": 10, "name": "Gast", "hcp": 10, "team": "Cadiz"}], "rounds": [{"course": "Alcaidesa Links", "challenge": "Bestball", "format": "Zählspiel", "par": 72, "cr": "", "slope": "", "holes": [{"par": 5, "si": 1}, {"par": 4, "si": 2}, {"par": 3, "si": 3}, {"par": 5, "si": 4}, {"par": 4, "si": 5}, {"par": 3, "si": 6}, {"par": 5, "si": 7}, {"par": 4, "si": 8}, {"par": 3, "si": 9}, {"par": 5, "si": 10}, {"par": 4, "si": 11}, {"par": 3, "si": 12}, {"par": 5, "si": 13}, {"par": 4, "si": 14}, {"par": 3, "si": 15}, {"par": 5, "si": 16}, {"par": 4, "si": 17}, {"par": 3, "si": 18}], "scores": {"1": [5, 5, 6, 4, 6, 5, 6, 4, 4, 4, 6, 5, 7, 4, 4, 5, 2, 4], "2": [6, 5, 3, 5, 6, 7, 6, 5, 4, 4, 4, 1, 6, 3, 4, 6, 7, 5], "3": [5, 5, 6, 6, 4, 4, 5, 6, 3, 7, 4, 3, 8, 3, 3, 6, 4, 4], "4": [6, 5, 4, 4, 2, 3, 5, 6, 3, 5, 6, 4, 4, 5, 4, 6, 8, 3], "5": [7, 7, 4, 5, 5, 4, 4, 4, 4, 6, 3, 4, 6, 4, 4, 5, 3, 4], "6": [5, 3, 3, 6, 5, 3, 5, 4, 3, 5, 4, 4, 6, 6, 5, 7, 5, 2], "7": [6, 4, 3, 5, 3, 2, 5, 5, 4, 6, 4, 4, 3, 3, 3, 8, 3, 1], "8": [5, 6, 5, 6, 5, 2, 7, 7, 2, 3, 3, 5, 8, 4, 3, 5, 5, 6], "9": [4, 4, 6, 7, 6, 3, 8, 6, 5, 5, 3, 3, 6, 6, 6, 7, 5, 2], "10": [8, 4, 4, 6, 6, 3, 5, 4, 3, 8, 5, 3, 6, 5, 4, 5, 4, 4]}, "tees": "Gelb", "playingHcps": {"1": 14, "2": 10, "3": 11, "4": 20, "5": 19, "6": 16, "7": 6, "8": 11, "9": 10, "10": 10}}, {"course": "El Paraíso", "challenge": "Nassau", "format": "Stableford", "par": 72, "cr": "", "slope": "", "holes": [{"par": 5, "si": 1}, {"par": 4, "si": 2}, {"par": 3, "si": 3}, {"par": 5, "si": 4}, {"par": 4, "si": 5}, {"par": 3, "si": 6}, {"par": 5, "si": 7}, {"par": 4, "si": 8}, {"par": 3, "si": 9}, {"par": 5, "si": 10}, {"par": 4, "si": 11}, {"par": 3, "si": 12}, {"par": 5, "si": 13}, {"par": 4, "si": 14}, {"par": 3, "si": 15}, {"par": 5, "si": 16}, {"par": 4, "si": 17}, {"par": 3, "si": 18}], "scores": {"1": [5, 4, 3, 5, 7, 2, 4, 5, 5, 4, 5, 3, 5, 8, 3, 4, 5, 7], "2": [5, 5, 4, 6, 4, 4, 7, 5, 2, 5, 6, 3, 5, 8, 3, 4, 4, 2], "3": [6, 5, 5, 5, 4, 2, 5, 7, 5, 6, 2, 4, 6, 6, 5, 7, 5, 3], "4": [7, 5, 1, 7, 3, 4, 8, 7, 3, 7, 3, 4, 6, 5, 3, 5, 6, 3], "5": [5, 4, 4, 4, 6, 5, 7, 6, 3, 8, 6, 5, 5, 4, 3, 8, 5, 3], "6": [7, 5, 1, 7, 6, 4, 5, 8, 4, 5, 4, 3, 6, 4, 3, 5, 4, 5], "7": [4, 4, 4, 5, 2, 3, 9, 5, 3, 6, 3, 6, 4, 5, 3, 8, 4, 2], "8": [5, 4, 3, 8, 5, 5, 6, 5, 4, 6, 5, 4, 6, 4, 4, 5, 5, 5], "9": [5, 7, 2, 8, 6, 4, 7, 6, 3, 4, 7, 3, 9, 3, 6, 6, 4, 3], "10": [3, 6, 5, 5, 6, 4, 4, 4, 5, 5, 7, 3, 4, 6, 3, 4, 3, 6]}, "tees": "Gelb", "playingHcps": {"1": 14, "2": 10, "3": 11, "4": 20, "5": 19, "6": 16, "7": 6, "8": 11, "9": 10, "10": 10}}, {"course": "Los Naranjos", "challenge": "Matchplay", "format": "Matchplay", "par": 72, "cr": "", "slope": "", "holes": [{"par": 5, "si": 1}, {"par": 4, "si": 2}, {"par": 3, "si": 3}, {"par": 5, "si": 4}, {"par": 4, "si": 5}, {"par": 3, "si": 6}, {"par": 5, "si": 7}, {"par": 4, "si": 8}, {"par": 3, "si": 9}, {"par": 5, "si": 10}, {"par": 4, "si": 11}, {"par": 3, "si": 12}, {"par": 5, "si": 13}, {"par": 4, "si": 14}, {"par": 3, "si": 15}, {"par": 5, "si": 16}, {"par": 4, "si": 17}, {"par": 3, "si": 18}], "scores": {"1": [5, 3, 3, 7, 4, 3, 6, 5, 2, 6, 3, 5, 6, 6, 3, 7, 7, 3], "2": [5, 3, 1, 5, 6, 3, 5, 2, 1, 5, 2, 4, 5, 6, 4, 6, 4, 3], "3": [5, 5, 3, 8, 7, 4, 6, 5, 4, 6, 4, 5, 7, 4, 4, 6, 5, 4], "4": [8, 6, 5, 4, 4, 2, 9, 8, 4, 5, 5, 3, 7, 8, 6, 7, 4, 5], "5": [6, 5, 5, 6, 7, 4, 6, 4, 3, 6, 5, 3, 8, 3, 5, 8, 4, 5], "6": [4, 5, 3, 5, 2, 4, 5, 3, 3, 8, 4, 5, 4, 4, 4, 7, 3, 4], "7": [4, 3, 4, 5, 6, 3, 6, 6, 7, 5, 6, 2, 4, 4, 6, 6, 5, 3], "8": [5, 5, 3, 7, 4, 3, 4, 6, 3, 7, 4, 5, 6, 7, 4, 6, 5, 5], "9": [5, 3, 5, 4, 4, 3, 8, 4, 4, 7, 5, 6, 5, 5, 5, 8, 5, 5], "10": [7, 5, 3, 5, 4, 5, 5, 4, 5, 7, 4, 6, 5, 6, 4, 6, 7, 3]}, "tees": "Gelb", "playingHcps": {"1": 14, "2": 10, "3": 11, "4": 20, "5": 19, "6": 16, "7": 6, "8": 11, "9": 10, "10": 10}, "matchplay": {"format": "halves", "counted": true, "pairs": [{"a": 1, "b": 3, "holes": {"0": {"a": 5, "b": 5}, "1": {"a": 3, "b": 5}, "2": {"a": 3, "b": 3}, "3": {"a": 7, "b": 8}, "4": {"a": 4, "b": 7}, "5": {"a": 3, "b": 4}, "6": {"a": 6, "b": 6}, "7": {"a": 5, "b": 5}, "8": {"a": 2, "b": 4}, "9": {"a": 6, "b": 6}, "10": {"a": 3, "b": 4}, "11": {"a": 5, "b": 5}, "12": {"a": 6, "b": 7}, "13": {"a": 6, "b": 4}, "14": {"a": 3, "b": 4}, "15": {"a": 7, "b": 6}, "16": {"a": 7, "b": 5}, "17": {"a": 3, "b": 4}}}, {"a": 2, "b": 4, "holes": {"0": {"a": 5, "b": 8}, "1": {"a": 3, "b": 6}, "2": {"a": 1, "b": 5}, "3": {"a": 5, "b": 4}, "4": {"a": 6, "b": 4}, "5": {"a": 3, "b": 2}, "6": {"a": 5, "b": 9}, "7": {"a": 2, "b": 8}, "8": {"a": 1, "b": 4}, "9": {"a": 5, "b": 5}, "10": {"a": 2, "b": 5}, "11": {"a": 4, "b": 3}, "12": {"a": 5, "b": 7}, "13": {"a": 6, "b": 8}, "14": {"a": 4, "b": 6}, "15": {"a": 6, "b": 7}, "16": {"a": 4, "b": 4}, "17": {"a": 3, "b": 5}}}, {"a": 5, "b": 6, "holes": {"0": {"a": 6, "b": 4}, "1": {"a": 5, "b": 5}, "2": {"a": 5, "b": 3}, "3": {"a": 6, "b": 5}, "4": {"a": 7, "b": 2}, "5": {"a": 4, "b": 4}, "6": {"a": 6, "b": 5}, "7": {"a": 4, "b": 3}, "8": {"a": 3, "b": 3}, "9": {"a": 6, "b": 8}, "10": {"a": 5, "b": 4}, "11": {"a": 3, "b": 5}, "12": {"a": 8, "b": 4}, "13": {"a": 3, "b": 4}, "14": {"a": 5, "b": 4}, "15": {"a": 8, "b": 7}, "16": {"a": 4, "b": 3}, "17": {"a": 5, "b": 4}}}, {"a": 9, "b": 7, "holes": {"0": {"a": 5, "b": 4}, "1": {"a": 3, "b": 3}, "2": {"a": 5, "b": 4}, "3": {"a": 4, "b": 5}, "4": {"a": 4, "b": 6}, "5": {"a": 3, "b": 3}, "6": {"a": 8, "b": 6}, "7": {"a": 4, "b": 6}, "8": {"a": 4, "b": 7}, "9": {"a": 7, "b": 5}, "10": {"a": 5, "b": 6}, "11": {"a": 6, "b": 2}, "12": {"a": 5, "b": 4}, "13": {"a": 5, "b": 4}, "14": {"a": 5, "b": 6}, "15": {"a": 8, "b": 6}, "16": {"a": 5, "b": 5}, "17": {"a": 5, "b": 3}}}, {"a": 10, "b": 8, "holes": {"0": {"a": 7, "b": 5}, "1": {"a": 5, "b": 5}, "2": {"a": 3, "b": 3}, "3": {"a": 5, "b": 7}, "4": {"a": 4, "b": 4}, "5": {"a": 5, "b": 3}, "6": {"a": 5, "b": 4}, "7": {"a": 4, "b": 6}, "8": {"a": 5, "b": 3}, "9": {"a": 7, "b": 7}, "10": {"a": 4, "b": 4}, "11": {"a": 6, "b": 5}, "12": {"a": 5, "b": 6}, "13": {"a": 6, "b": 7}, "14": {"a": 4, "b": 4}, "15": {"a": 6, "b": 6}, "16": {"a": 7, "b": 5}, "17": {"a": 3, "b": 5}}}]}}, {"course": "Calanova", "challenge": "Sixes", "format": "Zählspiel", "par": 72, "cr": "", "slope": "", "holes": [{"par": 5, "si": 1}, {"par": 4, "si": 2}, {"par": 3, "si": 3}, {"par": 5, "si": 4}, {"par": 4, "si": 5}, {"par": 3, "si": 6}, {"par": 5, "si": 7}, {"par": 4, "si": 8}, {"par": 3, "si": 9}, {"par": 5, "si": 10}, {"par": 4, "si": 11}, {"par": 3, "si": 12}, {"par": 5, "si": 13}, {"par": 4, "si": 14}, {"par": 3, "si": 15}, {"par": 5, "si": 16}, {"par": 4, "si": 17}, {"par": 3, "si": 18}], "scores": {"1": [6, 2, 2, 7, 4, 4, 6, 6, 2, 6, 6, 4, 6, 4, 4, 5, 5, 6], "2": [5, 3, 3, 5, 5, 4, 6, 6, 3, 6, 3, 4, 6, 3, 2, 3, 4, 3], "3": [6, 4, 5, 5, 7, 4, 6, 4, 5, 5, 4, 4, 5, 5, 3, 4, 5, 3], "4": [5, 5, 4, 6, 6, 3, 7, 5, 5, 6, 4, 6, 4, 4, 3, 5, 3, 4], "5": [6, 4, 4, 7, 7, 3, 5, 5, 3, 7, 2, 6, 7, 4, 4, 9, 7, 5], "6": [6, 4, 3, 5, 3, 4, 5, 6, 2, 7, 5, 4, 8, 3, 5, 5, 4, 2], "7": [7, 3, 3, 5, 6, 2, 5, 4, 3, 3, 4, 5, 7, 3, 2, 5, 4, 1], "8": [4, 4, 2, 7, 5, 3, 4, 4, 3, 5, 5, 5, 7, 5, 3, 4, 5, 5], "9": [4, 6, 4, 7, 5, 5, 4, 6, 3, 3, 4, 1, 8, 5, 4, 7, 4, 2], "10": [6, 6, 1, 7, 6, 1, 6, 6, 3, 5, 4, 4, 6, 5, 3, 4, 5, 5]}, "tees": "Gelb", "playingHcps": {"1": 14, "2": 10, "3": 11, "4": 20, "5": 19, "6": 16, "7": 6, "8": 11, "9": 10, "10": 10}}, {"course": "La Reserva", "challenge": "Skins", "format": "Stableford", "par": 72, "cr": "", "slope": "", "holes": [{"par": 5, "si": 1}, {"par": 4, "si": 2}, {"par": 3, "si": 3}, {"par": 5, "si": 4}, {"par": 4, "si": 5}, {"par": 3, "si": 6}, {"par": 5, "si": 7}, {"par": 4, "si": 8}, {"par": 3, "si": 9}, {"par": 5, "si": 10}, {"par": 4, "si": 11}, {"par": 3, "si": 12}, {"par": 5, "si": 13}, {"par": 4, "si": 14}, {"par": 3, "si": 15}, {"par": 5, "si": 16}, {"par": 4, "si": 17}, {"par": 3, "si": 18}], "scores": {"1": [7, 4, 6, 6, 3, 2, 6, 3, 4, 6, 3, 6, 5, 3, 4, 7, 3, 4], "2": [7, 7, 3, 3, 5, 4, 6, 4, 2, 8, 4, 4, 4, 3, 5, 7, 4, 2], "3": [4, 7, 4, 6, 6, 6, 7, 3, 6, 6, 4, 4, 4, 4, 3, 5, 4, 1], "4": [4, 4, 4, 6, 4, 6, 7, 5, 3, 7, 3, 3, 5, 4, 4, 5, 6, 4], "5": [8, 6, 2, 5, 6, 5, 5, 6, 6, 6, 6, 3, 4, 6, 4, 10, 4, 6], "6": [7, 5, 6, 5, 4, 3, 9, 5, 7, 6, 5, 2, 6, 4, 6, 4, 3, 3], "7": [6, 3, 4, 5, 4, 3, 7, 5, 6, 5, 4, 4, 4, 7, 2, 6, 6, 3], "8": [6, 6, 4, 5, 4, 5, 6, 4, 5, 7, 5, 4, 5, 6, 3, 5, 7, 7], "9": [4, 6, 4, 6, 5, 4, 4, 4, 3, 4, 4, 2, 6, 5, 2, 8, 4, 3], "10": [8, 8, 4, 6, 4, 4, 7, 5, 3, 6, 6, 4, 5, 4, 3, 7, 4, 3]}, "tees": "Gelb", "playingHcps": {"1": 14, "2": 10, "3": 11, "4": 20, "5": 19, "6": 16, "7": 6, "8": 11, "9": 10, "10": 10}}, {"course": "Cabopino", "challenge": "Bestball", "format": "Zählspiel", "par": 72, "cr": "", "slope": "", "holes": [{"par": 5, "si": 1}, {"par": 4, "si": 2}, {"par": 3, "si": 3}, {"par": 5, "si": 4}, {"par": 4, "si": 5}, {"par": 3, "si": 6}, {"par": 5, "si": 7}, {"par": 4, "si": 8}, {"par": 3, "si": 9}, {"par": 5, "si": 10}, {"par": 4, "si": 11}, {"par": 3, "si": 12}, {"par": 5, "si": 13}, {"par": 4, "si": 14}, {"par": 3, "si": 15}, {"par": 5, "si": 16}, {"par": 4, "si": 17}, {"par": 3, "si": 18}], "scores": {"1": [7, 7, 4, 5, 5, 2, 3, 3, 3, 7, 5, 3, 5, 5, 6, 4, 4, 3], "2": [5, 4, 3, 6, 4, 3, 7, 5, 2, 6, 6, 5, 7, 5, 6, 5, 5, 5], "3": [5, 7, 4, 6, 3, 3, 6, 4, 5, 7, 6, 2, 5, 6, 5, 4, 4, 1], "4": [5, 5, 3, 6, 5, 5, 6, 4, 7, 4, 5, 5, 9, 5, 5, 10, 5, 2], "5": [7, 8, 5, 5, 5, 6, 5, 4, 5, 4, 5, 3, 6, 8, 4, 7, 6, 4], "6": [6, 4, 3, 5, 6, 4, 4, 5, 3, 6, 6, 5, 8, 3, 3, 6, 5, 3], "7": [5, 6, 4, 4, 3, 4, 5, 7, 4, 2, 4, 3, 4, 6, 1, 6, 6, 3], "8": [6, 7, 6, 5, 4, 4, 5, 4, 2, 5, 4, 3, 4, 5, 6, 5, 6, 4], "9": [8, 3, 6, 4, 6, 2, 4, 7, 5, 4, 5, 3, 4, 5, 3, 4, 3, 3], "10": [7, 5, 5, 5, 5, 4, 5, 4, 4, 4, 3, 4, 5, 4, 3, 7, 2, 3]}, "tees": "Gelb", "playingHcps": {"1": 14, "2": 10, "3": 11, "4": 20, "5": 19, "6": 16, "7": 6, "8": 11, "9": 10, "10": 10}}], "flights": {}, "challengePoints": {}, "settings": {"countBest": 4}}</script><script>
+const KEY='andalusien-cup-v1-demo-1506';const names=['Stephan','Tommy','Thomas','Thilo','Ossi','Siege','Jens','Ralph','Frank','Gast'];const hcps=[13.9,9.9,10.6,19.9,18.6,15.7,5.7,11,10,10];const courses=['Alcaidesa Links','El Paraíso','Los Naranjos','Calanova','La Reserva','Cabopino'];const challenges=['Bestball','Nassau','Sixes','Matchplay','Skins','Keine'];const initial=()=>({players:names.map((name,i)=>({id:i+1,name,hcp:hcps[i],team:[0,1,4,8,9].includes(i)?'Cadiz':'Sevilla'})),rounds:courses.map((course,i)=>({course,challenge:challenges[i],par:72,cr:'',slope:'',holes:Array.from({length:18},(_,j)=>({par:j%3===0?5:j%3===1?4:3,si:j+1})),scores:{},tees:'Gelb'})),flights:{},challengePoints:{},settings:{countBest:4}});let db;try{db=JSON.parse(localStorage.getItem(KEY))||initial()}catch{db=initial()}let tab='Übersicht',r=0,player=1;const HISTORY_KEY=KEY+'-history';function save(){const before=localStorage.getItem(KEY),after=JSON.stringify(db);if(before&&before!==after){let history=[];try{history=JSON.parse(localStorage.getItem(HISTORY_KEY))||[]}catch{}history.push(before);if(history.length>25)history.shift();localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}localStorage.setItem(KEY,after)}function undoLast(){let history=[];try{history=JSON.parse(localStorage.getItem(HISTORY_KEY))||[]}catch{}if(!history.length){alert('Keine vorherige Änderung vorhanden.');return}if(!confirm('Letzte gespeicherte Änderung rückgängig machen?'))return;const previous=history.pop();localStorage.setItem(HISTORY_KEY,JSON.stringify(history));db=JSON.parse(previous);localStorage.setItem(KEY,previous);render()}function el(id){return document.getElementById(id)}function fmt(n){return Number(n).toLocaleString('de-DE',{maximumFractionDigits:2})}function pById(id){return db.players.find(p=>p.id==id)}function strokesAllowed(handicap,si){let base=Math.floor(handicap/18),rem=handicap-base*18;return base+(si<=rem?1:0)}function courseHcp(p,round){const override=round.playingHcps?.[p.id];if(override!==undefined&&override!==null&&override!==''&&Number.isFinite(Number(override)))return Number(override);const cr=Number(round.cr),slope=Number(round.slope);if(!round.cr||!round.slope||!Number.isFinite(slope)||slope<=0)return null;return Math.round(p.hcp*slope/113+(cr-round.holes.reduce((s,h)=>s+Number(h.par||0),0)))}function calc(id,ri){let round=db.rounds[ri],p=pById(id),arr=round.scores[id];if(!arr||arr.length!==18||arr.some(x=>x===''||x===null||x===undefined||!Number.isFinite(Number(x))||Number(x)<1))return null;const ch=courseHcp(p,round);let gross=0,net=0,strokes=0;let grossSegments=[0,0,0],netSegments=[0,0,0];for(let j=0;j<18;j++){let h=round.holes[j],v=Number(arr[j]),par=Number(h.par);strokes+=v;let g=Math.max(0,2+par-v),n=ch===null?null:Math.max(0,2+par+strokesAllowed(ch,Number(h.si))-v);gross+=g;grossSegments[Math.floor(j/6)]+=g;if(n!==null){net+=n;netSegments[Math.floor(j/6)]+=n}}return {gross,net:ch===null?null:net,strokes,ghcp:ch,grossSegments,netSegments}}function teamDaily(ri,team,type){let vals=db.players.filter(p=>p.team===team).map(p=>calc(p.id,ri)?.[type]).filter(x=>x!==null&&x!==undefined).sort((a,b)=>b-a);return vals.length>=db.settings.countBest?vals.slice(0,db.settings.countBest).reduce((a,b)=>a+b,0):null}function holeNet(p,ri,j){const rd=db.rounds[ri],arr=rd.scores[p.id],hcp=courseHcp(p,rd);if(!Array.isArray(arr)||arr.length!==18||hcp===null||arr[j]===''||arr[j]===null||arr[j]===undefined||!Number.isFinite(Number(arr[j]))||Number(arr[j])<1)return null;return Number(arr[j])-strokesAllowed(hcp,Number(rd.holes[j].si))}
+function automaticChallenge(ri){
+ if(ri>=5)return null;
+ const kind=db.rounds[ri].challenge;
+ if(kind==='Keine')return {Cadiz:1.5,Sevilla:1.5,detail:'Kein Zusatzspiel: Punkte geteilt'};
+ const teams=['Cadiz','Sevilla'];
+ const group=teams.map(t=>db.players.filter(p=>p.team===t&&p.name.toLowerCase()!=='gast'));
+ // No provisional points: every participant must have a complete scorecard and valid course handicap.
+ if(group.some(g=>!g.length||g.some(p=>!calc(p.id,ri)||courseHcp(p,db.rounds[ri])===null)))return null;
+ const holes=Array.from({length:18},(_,j)=>group.map(g=>Math.min(...g.map(p=>holeNet(p,ri,j)))));
+ if(holes.some(h=>h.some(x=>x===null||!Number.isFinite(x))))return null;
+ const compare=(x,y)=>x<y?1:x>y?-1:0;
+ let outcome=0,detail='';
+ if(kind==='Bestball'){
+  const won=holes.reduce((v,[a,b])=>v+compare(a,b),0);outcome=Math.sign(won);detail='Bestball (bester Netto-Lochscore je Team): '+holes.filter(h=>h[0]<h[1]).length+' : '+holes.filter(h=>h[1]<h[0]).length+' gewonnene Löcher';
+ }else if(kind==='Matchplay'){
+  const won=holes.reduce((v,[a,b])=>v+compare(a,b),0);outcome=Math.sign(won);detail='Netto-Lochspiel: '+(won>0?'+':'')+won+' Löcher aus Sicht Cádiz';
+ }else if(kind==='Nassau'){
+  const sections=[[0,9],[9,18],[0,18]];const pts=sections.map(([a,b])=>Math.sign(holes.slice(a,b).reduce((v,[x,y])=>v+compare(x,y),0)));outcome=Math.sign(pts.reduce((a,b)=>a+b,0));detail='Nassau (1–9 / 10–18 / Gesamt): '+pts.map(v=>v>0?'Cádiz':v<0?'Sevilla':'geteilt').join(' / ');
+ }else if(kind==='Sixes'){
+  const sections=[[0,6],[6,12],[12,18]];const pts=sections.map(([a,b])=>Math.sign(holes.slice(a,b).reduce((v,[x,y])=>v+compare(x,y),0)));outcome=Math.sign(pts.reduce((a,b)=>a+b,0));detail='Sixes (1–6 / 7–12 / 13–18): '+pts.map(v=>v>0?'Cádiz':v<0?'Sevilla':'geteilt').join(' / ');
+ }else if(kind==='Skins'){
+  let skins=[0,0],carry=0;for(let j=0;j<18;j++){carry++;const c=compare(...holes[j]);if(c!==0){skins[c>0?0:1]+=carry;carry=0}}outcome=Math.sign(skins[0]-skins[1]);detail='Skins (Netto-Bestball, Übertrag bei Gleichstand): '+skins[0]+' : '+skins[1]+(carry?' · '+carry+' offen':'');
+ }else return null;
+ return {Cadiz:outcome>0?3:outcome<0?0:1.5,Sevilla:outcome<0?3:outcome>0?0:1.5,detail};
+}
+function roundFormat(ri){const f=String(db.rounds[ri]?.format||['Zählspiel','Stableford','Matchplay','Zählspiel','Stableford','Zählspiel'][ri]||'Zählspiel').toLowerCase();return f.includes('match')?'Matchplay':f.includes('stable')?'Stableford':'Zählspiel'}
+function rankingScore(id,ri,type){const c=calc(id,ri);if(!c)return null;const format=roundFormat(ri);if(format==='Zählspiel')return type==='gross'?c.strokes:c.ghcp===null?null:c.strokes-c.ghcp;return c[type]}
+function lowerWins(ri){return roundFormat(ri)==='Zählspiel'}
+function placementPoints(ri,type){
+ const rd=db.rounds[ri], competitors=db.players.filter(p=>p.name.toLowerCase()!=='gast');
+ const completed=competitors.map(p=>({p,v:rankingScore(p.id,ri,type)})).filter(x=>x.v!==null&&x.v!==undefined);
+ completed.sort((a,b)=>lowerWins(ri)?a.v-b.v:b.v-a.v);
+ const scale=[8,6,5,4,3,2,1,0,0], result={};
+ for(let i=0;i<completed.length;){let j=i+1;while(j<completed.length&&completed[j].v===completed[i].v)j++;
+ const pts=scale.slice(i,j).reduce((a,b)=>a+b,0)/(j-i);
+ for(let k=i;k<j;k++)result[completed[k].p.id]=pts;i=j;}
+ return result;
+}
+function teamPoints(ri){
+ if(ri===5)return {Cadiz:0,Sevilla:0,parts:[]};
+ const totals={Cadiz:0,Sevilla:0},parts=[];
+ for(const type of ['gross','net']){
+  const points=placementPoints(ri,type);
+  const sums={Cadiz:0,Sevilla:0};
+  for(const p of db.players.filter(p=>p.name.toLowerCase()!=='gast'))sums[p.team]+=points[p.id]||0;
+  totals.Cadiz+=sums.Cadiz;totals.Sevilla+=sums.Sevilla;
+  parts.push({name:type==='gross'?'Brutto-Platzierung':'Netto-Platzierung',x:sums.Cadiz,y:sums.Sevilla,ap:sums.Cadiz,bp:sums.Sevilla});
+ }
+ const cp=automaticChallenge(ri);
+ if(cp){totals.Cadiz+=cp.Cadiz;totals.Sevilla+=cp.Sevilla}
+ parts.push({name:db.rounds[ri].challenge+(cp?.detail?' · '+cp.detail:''),ap:cp?.Cadiz??null,bp:cp?.Sevilla??null});
+ return {...totals,parts};
+}
+function rankings(type){
+ return db.players.filter(p=>p.name.toLowerCase()!=='gast').map(p=>{
+ const scores=db.rounds.map((_,i)=>placementPoints(i,type)[p.id]).filter(v=>v!==undefined);
+ return {...p,played:scores.length,total:scores.sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0)};
+ }).sort((a,b)=>b.total-a.total||b.played-a.played);
+}
+function opts(items,selected){return items.map(([v,t])=>`<option value="${v}" ${String(v)===String(selected)?'selected':''}>${t}</option>`).join('')}function html(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function table(head,rows){return `<div class="scroll"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}function render(){if(tab==='Scorekarte')preserveOcrResult();if(!golfSession){renderLogin();return;}el('tabs').innerHTML='<button class="btn primary" onclick="loadCloud()">🔄 Aktualisieren</button>'+['Übersicht','Ranglisten','Scorekarte','Plätze','Spieler & Flights',...(golfIsAdmin()?['Turnierregeln']:[]),'Tages-PDF','Matchplay','🧠 OCR-Training','Datensicherung','❓ Hilfe'].map(x=>`<button class="${tab===x?'active':''}" onclick="tab='${x}';render()">${x}</button>`).join('');el('view').innerHTML=({Übersicht:overview,Ranglisten:ranking,Scorekarte:scorecard,Plätze:places,'Spieler & Flights':players,'Turnierregeln':rules,'Tages-PDF':dailyPdfPage,Matchplay:matchplayPage,'🧠 OCR-Training':agcTrainingPage,'Datensicherung':backup,'❓ Hilfe':helpPage})[tab]();if(tab==='Scorekarte'){setCardMode(cardMode);ocrLayoutControls();restoreScorePhoto();restoreOcrResult()}}function overview(){let totals={Cadiz:0,Sevilla:0};let rows=db.rounds.slice(0,5).map((round,i)=>{let t=teamPoints(i);totals.Cadiz+=t.Cadiz;totals.Sevilla+=t.Sevilla;return [i+1,html(round.course),t.Cadiz+' : '+t.Sevilla,t.parts.map(p=>`${p.name}: ${p.ap===null?'offen':fmt(p.ap)+'–'+fmt(p.bp)}`).join('<br>')]});return `<div class="grid"><div class="panel"><h2>🔵 Cádiz</h2><div class="score blue">${fmt(totals.Cadiz)}</div>Teampunkte</div><div class="panel"><h2>🔴 Sevilla</h2><div class="score red">${fmt(totals.Sevilla)}</div>Teampunkte</div></div><div class="panel"><h2>Team-Pokal · 5 Tage</h2>${table(['Tag','Platz','Cádiz : Sevilla','Teilwertungen'],rows)}<p class="muted">Pro Teamtag Platzierungspunkte Brutto und Netto (8, 6, 5, 4, 3, 2, 1, 0, 0) plus 3 Challenge-Punkte. Noch offene Ergebnisse erhalten keine Punkte; Tages- und Wochenstand aktualisieren sich automatisch.</p></div><div class="panel"><h2>Spielplan</h2><button class="btn" onclick="tab='Plätze';render()">✏️ Runden und Zusatzspiele bearbeiten</button>${table(['Runde','Platz','Zusatzspiel'],db.rounds.map((x,i)=>[i+1,html(x.course),html(x.challenge)]))}<p class="note">Alle Wertungen werden aus den gespeicherten Lochscores automatisch berechnet. Zusatzspiele zählen erst, wenn alle Spieler der Runde vollständige Scorekarten und gültige Spielvorgaben haben. Die Zusatzspielregeln sind vorläufige Standardregeln und müssen zu eurem Turniermodus passen.</p></div>`}function ranking(){return `<div class="panel"><h2>Einzel Brutto · Best 5 aus 6</h2>${table(['Rang','Spieler','Team','Runden','Punkte'],rankings('gross').map((p,i)=>[i+1,html(p.name),p.team,p.played,p.played?fmt(p.total):'–']))}</div><div class="panel"><h2>Einzel Netto · Best 5 aus 6</h2>${table(['Rang','Spieler','Team','Runden','Punkte'],rankings('net').map((p,i)=>[i+1,html(p.name),p.team,p.played,p.played?fmt(p.total):'–']))}</div><p class="note">Die Ranglisten zeigen nur bereits vollständig erfasste Runden. Für Siege sind fünf gespielte Runden vorgesehen.</p>`}function selectors(){return `<div class="actions"><label>Runde <select onchange="r=+this.value;render()">${opts(db.rounds.map((x,i)=>[i,(i+1)+' · '+x.course]),r)}</select></label><label>Spieler <select onchange="player=+this.value;render()">${opts(db.players.map(p=>[p.id,p.name]),player)}</select></label></div>`}function scorecard(){let round=db.rounds[r],arr=round.scores[player]||Array(18).fill('');let res=calc(player,r);return `<div class="panel"><h2>Scorekarte erfassen</h2><div class="score-status" role="status" aria-live="polite">☁️ <span id="scoreCloudStatus">${html(cloudStatus)}</span></div>${selectors()}<p class="muted">${html(round.course)} · Abschlag ${html(round.tees||'Gelb')} · ${html(pById(player).name)}</p><p class="muted">Schläge direkt in der Tabelle eingeben. Zum Löschen eines einzelnen Lochs die Zahl im Feld entfernen. Änderungen werden sofort mit Supabase abgeglichen.</p><details class="more-actions"><summary>⚙️ Weitere Aktionen</summary><p class="muted">Die komplette Scorekarte des ausgewählten Spielers und Platzes löschen. Diese Funktion steht allen angemeldeten Spielern zur Verfügung.</p><button class="btn danger" onclick="deletePlayerCard()">🗑️ Gesamte Scorekarte löschen</button></details><div class="scroll"><table class="holes"><thead><tr><th>Loch</th>${round.holes.map((h,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody><tr><th>Par</th>${round.holes.map(h=>`<td>${h.par}</td>`).join('')}</tr><tr><th>SI</th>${round.holes.map(h=>`<td>${h.si}</td>`).join('')}</tr><tr><th>Schläge</th>${arr.map((v,i)=>`<td class="${golfShotClass(v,round.holes[i].par)}"><input aria-label="Schläge Loch ${i+1}" type="number" min="1" max="30" value="${v??''}" onchange="setScore(${i},this.value)"></td>`).join('')}</tr></tbody></table></div><p><strong>Brutto-Stableford:</strong> ${res?.gross??'–'} &nbsp; <strong>Netto-Stableford:</strong> ${res?.net??'–'} &nbsp; <strong>Schläge:</strong> ${res?.strokes??'–'}</p><details class="more-actions"><summary>⛳ Spielvorgabe / Netto-Einstellungen</summary><div class="panel" style="background:#fffaf0"><h3>Netto-Wertung / Spielvorgabe</h3><p>${courseHcp(pById(player),round)===null?'⚠️ Keine gültige Spielvorgabe vorhanden. Bitte CR und Slope unter Plätze eintragen oder eine manuelle Spielvorgabe setzen.':'Aktuelle Spielvorgabe: '+courseHcp(pById(player),round)+' Schläge. Netto-Stableford wird automatisch aus Par und Bahn-HCP berechnet.'}</p><label>Manuelle Spielvorgabe für diesen Spieler (optional) <input id="scorePlayingHcp" type="number" step="1" style="width:95px" value="${round.playingHcps?.[player]??''}"></label><button class="btn" onclick="setPlayingHcpFromScore()">Spielvorgabe speichern und Netto neu berechnen</button><button class="btn" onclick="tab='Plätze';render()">CR, Slope und Bahn-HCP prüfen</button></div></details><div class="panel" style="background:#f7faf7"><h3>📷 Scorekarte aus Bild übernehmen</h3><p class="agc-step"><strong>1 · Datei auswählen</strong> – Screenshot oder Foto hochladen.</p><label>Screenshot oder Foto auswählen<input type="file" accept="image/*" onchange="showPhoto(this)"></label><div id="photo"></div><p class="agc-step"><strong>2 · Art und Spielerzahl festlegen</strong></p><div class="actions" role="group" aria-label="Art der Scorekarte"><button type="button" class="btn primary" id="mode18" onclick="setCardMode('18birdies')">📱 18Birdies</button><button type="button" class="btn" id="modePaper" onclick="setCardMode('paper')">✍️ Papier / Handschrift</button></div><div id="birdiesPanel"><label>Spieler auf der 18Birdies-Scorekarte <select id="ocrPlayers" onchange="ocrLayoutControls()"><option value="1">1 Spieler</option><option value="2">2 Spieler</option><option value="3" selected>3 Spieler</option><option value="4">4 Spieler</option></select></label><div id="ocrLayoutAdjust"></div><p class="agc-step"><strong>3 · Erkennung starten</strong></p><div class="actions agc-recognize-action"><button class="btn primary" onclick="recognizeScorecard()">🔎 Jetzt Scorekarte erkennen</button></div><p class="agc-step"><strong>4 · Spieler zuordnen und Lochscores prüfen</strong> – Fehler direkt korrigieren.</p><div id="ocrResult" aria-live="polite"></div><p class="agc-step"><strong>5 · Geprüfte Werte übernehmen</strong> – nach der Kontrolle aller Spieler den Übernahme-Button betätigen.</p></div><div id="paperPanel" class="hide"><div class="actions"><button class="btn primary" onclick="startPaperCard()">Rahmen für Papier-Scorekarte öffnen</button></div><div id="paperSetup"></div></div><p class="note">Die OCR-Bibliothek benötigt beim ersten Laden Internet. Die Tabellenanalyse selbst läuft lokal im Browser; Fotos werden nicht an einen Erkennungsdienst übertragen. Der OCR-Dienst läuft im Browser; erkannte Zahlen müssen vor der Übernahme geprüft werden. Unterschiedliche Scorekarten-Layouts können zu Fehlern führen.</p></div></div>${r<5?`<div class="panel"><h2>Automatische Zusatzspiel-Wertung · ${html(round.challenge)}</h2><p>${automaticChallenge(r)?`<strong>Cádiz ${fmt(automaticChallenge(r).Cadiz)} : ${fmt(automaticChallenge(r).Sevilla)} Sevilla</strong><br>${html(automaticChallenge(r).detail)}`:'Noch offen: Für die automatische Wertung werden alle Scorekarten und die Spielvorgaben benötigt.'}</p><p class="muted">3 Teampunkte: Sieg 3:0, Unentschieden 1,5:1,5. Bestball/Matchplay auf Netto-Lochbasis; Nassau in drei Neuner-/Gesamtwertungen, Sixes in drei Sechserblöcken, Skins mit Übertrag. Bitte die Regeln mit eurer Ausschreibung abgleichen.</p></div>`:''}`}function setPlayingHcpFromScore(){const input=el('scorePlayingHcp'),value=input.value.trim();if(value!==''&&(!Number.isInteger(Number(value))||Math.abs(Number(value))>72)){alert('Bitte eine ganze Spielvorgabe zwischen -72 und 72 eintragen.');return}const rd=db.rounds[r];rd.playingHcps=rd.playingHcps||{};if(value==='')delete rd.playingHcps[player];else rd.playingHcps[player]=Number(value);save();render()}async function setScore(i,v){
+ const ri=r,pid=player,hole=i+1,raw=String(v).trim();
+ if(raw!==''&&(!Number.isInteger(Number(raw))||Number(raw)<1||Number(raw)>20)){
+  alert('Bitte 1 bis 20 Schläge eingeben.');render();return;
+ }
+ if(!cloudPlayers[pid]||!cloudRounds[ri]){
+  alert('Keine Cloud-Verbindung. Bitte zuerst aktualisieren. Die Eingabe wurde nicht gespeichert.');render();return;
+ }
+ if(raw===''){
+  const existing=db.rounds[ri].scores[pid]?.[i];
+  if(existing===''||existing===undefined){render();return;}
+  try{await removeScoreSafely(ri,pid,hole);setCloudStatus('Loch '+hole+' in Supabase gelöscht.');render();}
+  catch(e){alert('Löschen fehlgeschlagen: '+e.message);await loadCloud();}
+  return;
+ }
+ if(cloudWriteBusy){alert('Eine Speicherung läuft bereits. Bitte kurz warten.');render();return;}
+ cloudWriteBusy=true;setCloudStatus('Speichere Loch '+hole+' in Supabase …');
+ try{
+  const k=`${ri}:${pid}:${hole}`;
+  const result=await cloudRequest({action:'save_score',player_id:cloudPlayers[pid],round_id:cloudRounds[ri],hole_number:hole,strokes:Number(raw),expected_revision:cloudRevisions[k]??0,changed_by:golfSession?.player_name||'Golf Cup 4.5'});
+  cloudRevisions[k]=result.revision??result.score?.revision??((cloudRevisions[k]??0)+1);
+  const a=db.rounds[ri].scores[pid]||Array(18).fill('');a[i]=Number(raw);db.rounds[ri].scores[pid]=a;save();
+  setCloudStatus('Loch '+hole+' in Supabase gespeichert.');render();
+ }catch(e){alert('Nicht gespeichert: '+e.message+' – Cloud-Daten werden neu geladen.');await loadCloud();}
+ finally{cloudWriteBusy=false;}
+}
+async function removeScoreSafely(ri,pid,hole){
+ if(!golfSession)throw Error('Bitte anmelden.');
+ if(!cloudPlayers[pid]||!cloudRounds[ri])throw Error('Bitte zuerst Cloud-Daten laden.');
+ const k=`${ri}:${pid}:${hole}`;
+ if(!Number.isInteger(cloudRevisions[k])||cloudRevisions[k]<1){
+  throw Error('Keine gültige Cloud-Revision vorhanden. Bitte Cloud-Daten aktualisieren.');
+ }
+ const result=await cloudRequest({action:'delete_score',player_id:cloudPlayers[pid],round_id:cloudRounds[ri],hole_number:hole,expected_revision:cloudRevisions[k],changed_by:'Golf Cup 4.4 Test'});
+ if(result.success!==true)throw Error('Cloud-Löschung wurde nicht bestätigt.');
+ delete cloudRevisions[k];
+ const arr=db.rounds[ri].scores[pid]||Array(18).fill('');
+ arr[hole-1]='';
+ if(arr.every(v=>v===''||v===null||v===undefined))delete db.rounds[ri].scores[pid];
+ else db.rounds[ri].scores[pid]=arr;
+ save();
+}
+async function deletePlayerCard(){
+ const ri=r,pid=player,name=pById(pid).name,course=db.rounds[ri].course;
+ if(!confirm(`Alle 18 Lochscores von ${name} auf ${course} löschen? Andere Spieler bleiben unverändert.`))return;
+ const arr=db.rounds[ri].scores[pid]||[];
+ let removed=0;
+ try{
+  for(let i=0;i<18;i++)if(arr[i]!==''&&arr[i]!==null&&arr[i]!==undefined){await removeScoreSafely(ri,pid,i+1);removed++}
+  render();alert(`${removed} Schlagzahlen gelöscht.`);
+ }catch(e){render();alert(`${removed} Schlagzahlen gelöscht, danach gestoppt. Cloud-Fehler: ${e.message}. Bitte keine weiteren Änderungen vor Prüfung.`)}
+}
+let cardMode='18birdies';
+// Bewahrt die bearbeitbare OCR-Tabelle mitsamt Eingaben und Ereignishandlern bei Neuzeichnung.
+let retainedOcrResult=null;
+function preserveOcrResult(){const node=document.getElementById('ocrResult');if(node && node.childNodes.length){retainedOcrResult=document.createElement('div');while(node.firstChild)retainedOcrResult.appendChild(node.firstChild)}}
+function restoreOcrResult(){const node=document.getElementById('ocrResult');if(node && retainedOcrResult){while(retainedOcrResult.firstChild)node.appendChild(retainedOcrResult.firstChild)}}
+function setCardMode(mode){
+ cardMode=mode==='paper'?'paper':'18birdies';
+ const bird=el('birdiesPanel'),paper=el('paperPanel');
+ if(bird)bird.classList.toggle('hide',cardMode!=='18birdies');
+ if(paper)paper.classList.toggle('hide',cardMode!=='paper');
+ const a=el('mode18'),b=el('modePaper');
+ if(a)a.classList.toggle('primary',cardMode==='18birdies');
+ if(b)b.classList.toggle('primary',cardMode==='paper');
+}
+function loadScoreImage(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(url);resolve(im)};
+  im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Das Foto konnte auf diesem Gerät nicht geöffnet werden. Bitte als JPG oder PNG exportieren.'))};
+  im.src=url;
+ });
+}
+let scorePhotoUrl=null,scorePhotoFile=null;function restoreScorePhoto(){if(!scorePhotoFile||!scorePhotoUrl||!el('photo'))return;drawScorePhoto()}function drawScorePhoto(){let area=el('photo');if(!area||!scorePhotoUrl)return;area.innerHTML='';let info=document.createElement('p');info.textContent='Ausgewählt: '+scorePhotoFile.name;let img=document.createElement('img');img.alt='Hochgeladene Scorekarte';img.src=scorePhotoUrl;img.style='display:block;width:100%;max-height:420px;object-fit:contain;margin-top:10px;cursor:zoom-in;border:1px solid #ddd;border-radius:8px';img.onclick=()=>window.open(scorePhotoUrl,'_blank');area.append(info,img);let hint=document.createElement('p');hint.textContent='Das Bild bleibt auch nach Aktualisierungen sichtbar. Zum Vergrößern antippen.';hint.className='muted';area.append(hint);let remove=document.createElement('button');remove.type='button';remove.className='btn';remove.textContent='Bild entfernen';remove.onclick=()=>{if(scorePhotoUrl)URL.revokeObjectURL(scorePhotoUrl);scorePhotoUrl=null;scorePhotoFile=null;area.innerHTML=''};area.append(remove)}function showPhoto(input){let file=input.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Bitte ein Bild auswählen.');return}if(scorePhotoUrl)URL.revokeObjectURL(scorePhotoUrl);scorePhotoFile=file;scorePhotoUrl=URL.createObjectURL(file);drawScorePhoto()}
+
+// Separate Papier-Scorekarten-Erkennung: keine Änderung am 18Birdies-Algorithmus.
+// Papier-Scorekarten: zwei frei aufziehbare, korrigierbare Auswahlrahmen.
+// Die bisherige 18Birdies-OCR bleibt unverändert.
+let paperRegions=[],paperStep=0,paperMode='rows',paperCount=3,paperDrag=null,paperImage=null,paperSelected=0;
+function startPaperCard(){
+ const host=el('paperSetup');
+ if(!scorePhotoUrl){host.textContent='Bitte zuerst ein Foto der Papier-Scorekarte auswählen.';return}
+ paperRegions=[];paperStep=0;paperDrag=null;
+ host.innerHTML=`<div class="panel" style="background:#eef6f1;margin-top:12px"><h3>✍️ Papier-Scorekarte – Bereiche markieren</h3><p>Ziehe einen <strong style="color:#16803c">grünen Rahmen für Loch 1–9</strong> und danach einen <strong style="color:#176bc1">blauen Rahmen für Loch 10–18</strong>. Umrahme <strong>genau die Ergebnismatrix</strong> mit allen neun Löchern und allen Spielern; gedruckte Loch-, Par- und SI-Spalten möglichst ausschließen. Die App sucht innerhalb der Auswahl automatisch nach Tabellenlinien. Die Rahmen kannst du erneut aufziehen, falls sie nicht passen.</p><div class="actions"><label>Anordnung <select id="paperOrientation"><option value="auto">Automatisch erkennen</option><option value="rows">Löcher untereinander (Zeilen)</option><option value="cols">Löcher nebeneinander (Spalten)</option></select></label><label>Spieler <select id="paperPlayers" onchange="paperUpdateNames()"><option value="3">3 Spieler</option><option value="4">4 Spieler</option><option value="2">2 Spieler</option><option value="1">1 Spieler</option></select></label></div><p id="paperHint" aria-live="polite"></p><div class="actions" style="align-items:center"><label>Foto-Vergrößerung <input id="paperZoom" type="range" min="100" max="300" step="25" value="100" oninput="paperSetZoom(this.value)"> <span id="paperZoomLabel">100 %</span></label><button class="btn" onclick="paperSetZoom(100)">Ansicht zurücksetzen</button></div><div style="overflow:auto;max-height:78vh;border:1px solid #9aaca1;border-radius:8px;background:#d9e3dd"><canvas id="paperCanvas" style="display:block;width:100%;height:auto;max-width:none;touch-action:none;cursor:crosshair"></canvas></div><p class="muted">Rahmen innen anfassen zum Verschieben; an den vier Eckpunkten ziehen zum Ändern der Größe. Für genaue Positionierung Foto vergrößern oder die Pfeiltasten verwenden.</p><div class="actions" style="align-items:center"><label>Rahmen auswählen <select id="paperSelect" onchange="paperSelected=Number(this.value);paperDraw()"><option value="0">Grün: Loch 1–9</option><option value="1">Blau: Loch 10–18</option></select></label><button class="btn" onclick="paperNudge(-1,0)">←</button><button class="btn" onclick="paperNudge(0,-1)">↑</button><button class="btn" onclick="paperNudge(0,1)">↓</button><button class="btn" onclick="paperNudge(1,0)">→</button><label>Schritt <select id="paperNudgeStep"><option value="1">1 Pixel</option><option value="5" selected>5 Pixel</option><option value="10">10 Pixel</option></select></label></div><div class="actions"><button class="btn" onclick="paperRedo(0)">Rahmen 1–9 neu</button><button class="btn" onclick="paperRedo(1)">Rahmen 10–18 neu</button><button class="btn" onclick="paperUndo()">Letzten Rahmen entfernen</button></div><div id="paperNames" style="margin:12px 0"></div><div class="actions"><button class="btn primary" id="paperGo" onclick="recognizePaperCard()" disabled>Markierte Bereiche erkennen</button></div><div id="paperResults" aria-live="polite"></div></div>`;
+ const im=new Image();im.onload=()=>{paperImage=im;const cv=el('paperCanvas');if(!cv)return;const k=Math.min(1,1600/Math.max(im.width,im.height));cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.onpointerdown=paperPointerDown;cv.onpointermove=paperPointerMove;cv.onpointerup=paperPointerUp;cv.onpointercancel=paperPointerUp;paperDraw()};im.src=scorePhotoUrl;paperUpdateNames();paperDraw();
+}
+function paperUpdateNames(){const host=el('paperNames');if(!host)return;const count=Number(el('paperPlayers').value);host.innerHTML='<strong>Spielerkürzel / Namen (optional)</strong><p class="muted">Zum Beispiel J, R, S oder die vollständigen Namen. Nach der Erkennung kannst du jeden Spieler einem vorhandenen Namen zuordnen.</p>'+Array.from({length:count},(_,i)=>`<label style="display:inline-block;margin:4px 8px 4px 0">Spieler ${i+1} <input id="paperName${i}" placeholder="z. B. ${['J','R','S','T'][i]}" style="width:110px"></label>`).join('')}
+function paperRedo(which){paperRegions=paperRegions.slice(0,which);paperStep=paperRegions.length;paperDraw()}
+function paperUndo(){paperRegions.pop();paperStep=paperRegions.length;paperDraw()}
+function paperSetZoom(value){const cv=el('paperCanvas'),range=el('paperZoom');if(!cv)return;value=Number(value);if(range)range.value=value;el('paperZoomLabel').textContent=value+' %';cv.style.width=value+'%';paperDraw()}
+function paperNudge(dx,dy){const r=paperRegions[paperSelected];if(!r)return;const step=Number(el('paperNudgeStep').value)||1,cv=el('paperCanvas');r.x=Math.max(0,Math.min(cv.width-r.w,r.x+dx*step));r.y=Math.max(0,Math.min(cv.height-r.h,r.y+dy*step));paperDraw()}
+function paperPosition(e){const cv=el('paperCanvas'),b=cv.getBoundingClientRect();return {x:Math.max(0,Math.min(cv.width,(e.clientX-b.left)/b.width*cv.width)),y:Math.max(0,Math.min(cv.height,(e.clientY-b.top)/b.height*cv.height))}}
+function paperPointerDown(e){const cv=el('paperCanvas'),p=paperPosition(e),hitRadius=Math.max(12,cv.width*18/cv.getBoundingClientRect().width);let hit=null;
+ for(let i=paperRegions.length-1;i>=0;i--){const r=paperRegions[i];for(const [corner,x,y] of [['nw',r.x,r.y],['ne',r.x+r.w,r.y],['sw',r.x,r.y+r.h],['se',r.x+r.w,r.y+r.h]]){if(Math.hypot(p.x-x,p.y-y)<=hitRadius){hit={index:i,mode:'resize',corner};break}}if(hit)break;if(p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h){hit={index:i,mode:'move'};break}}
+ if(hit){paperSelected=hit.index;el('paperSelect').value=String(paperSelected);paperDrag={...hit,start:p,original:{...paperRegions[hit.index]}}}
+ else if(paperRegions.length<2){paperSelected=paperRegions.length;el('paperSelect').value=String(paperSelected);paperDrag={mode:'new',start:p,end:p}}
+ else return;
+ cv.setPointerCapture(e.pointerId);e.preventDefault();paperDraw()}
+function paperPointerMove(e){if(!paperDrag)return;const p=paperPosition(e),d=paperDrag,cv=el('paperCanvas');if(d.mode==='new'){d.end=p}else{const r=paperRegions[d.index],o=d.original,dx=p.x-d.start.x,dy=p.y-d.start.y;if(d.mode==='move'){r.x=Math.max(0,Math.min(cv.width-o.w,o.x+dx));r.y=Math.max(0,Math.min(cv.height-o.h,o.y+dy))}else{const min=15;let left=o.x,top=o.y,right=o.x+o.w,bottom=o.y+o.h;if(d.corner.includes('w'))left=Math.max(0,Math.min(right-min,left+dx));if(d.corner.includes('e'))right=Math.min(cv.width,Math.max(left+min,right+dx));if(d.corner.includes('n'))top=Math.max(0,Math.min(bottom-min,top+dy));if(d.corner.includes('s'))bottom=Math.min(cv.height,Math.max(top+min,bottom+dy));Object.assign(r,{x:left,y:top,w:right-left,h:bottom-top})}}paperDraw()}
+function paperPointerUp(e){if(!paperDrag)return;paperPointerMove(e);const d=paperDrag;paperDrag=null;if(d.mode==='new'){const {start,end}=d;if(Math.abs(end.x-start.x)>18&&Math.abs(end.y-start.y)>18){paperRegions.push({x:Math.min(start.x,end.x),y:Math.min(start.y,end.y),w:Math.abs(end.x-start.x),h:Math.abs(end.y-start.y)});paperStep=paperRegions.length}}paperDraw()}
+function paperDraw(){const cv=el('paperCanvas');if(!cv||!paperImage||!cv.width)return;const ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(paperImage,0,0,cv.width,cv.height);
+ const draw=(rect,i,handles)=>{const color=i===0?'#16803c':'#176bc1';ctx.save();ctx.fillStyle=color+'16';ctx.fillRect(rect.x,rect.y,rect.w,rect.h);ctx.strokeStyle=color;ctx.lineWidth=Math.max(3,cv.width/350);ctx.strokeRect(rect.x,rect.y,rect.w,rect.h);ctx.font=`bold ${Math.max(14,cv.width/55)}px sans-serif`;const label=i===0?'Loch 1–9':'Loch 10–18';const tw=ctx.measureText(label).width+14;ctx.fillStyle=color;ctx.fillRect(rect.x,Math.max(0,rect.y-25),tw,25);ctx.fillStyle='#fff';ctx.fillText(label,rect.x+7,Math.max(18,rect.y-7));if(handles){const rad=Math.max(5,cv.width/170);for(const [x,y] of [[rect.x,rect.y],[rect.x+rect.w,rect.y],[rect.x,rect.y+rect.h],[rect.x+rect.w,rect.y+rect.h]]){ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()}}ctx.restore()};
+ paperRegions.forEach((r,i)=>draw(r,i,i===paperSelected));if(paperDrag?.mode==='new'){const a=paperDrag.start,b=paperDrag.end;draw({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)},paperRegions.length,false)}
+ const hint=el('paperHint');if(hint)hint.textContent=paperRegions.length===0?'Schritt 1: Grünen Rahmen für die Schlagzahlen von Loch 1–9 aufziehen.':paperRegions.length===1?'Schritt 2: Blauen Rahmen für die Schlagzahlen von Loch 10–18 aufziehen.':'Beide Bereiche markiert. Du kannst die Rahmen jetzt verschieben, an den Ecken anpassen und anschließend die Erkennung starten.';const go=el('paperGo');if(go)go.disabled=paperRegions.length!==2;
+}
+
+// Rein lokale Tabellenanalyse per Canvas: Dunkle, lange Rasterlinien finden.
+// Die OCR selbst bleibt Tesseract.js; für erstmaliges Laden ist bei dieser Einzeldatei Internet nötig. Mehrfachprüfung für unsichere Handschrift.
+function paperDetectLayout(canvas,rect,count,preference){
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const x0=Math.max(0,Math.floor(rect.x)),y0=Math.max(0,Math.floor(rect.y));
+ const w=Math.max(2,Math.min(canvas.width-x0,Math.floor(rect.w))),h=Math.max(2,Math.min(canvas.height-y0,Math.floor(rect.h)));
+ const pixels=ctx.getImageData(x0,y0,w,h).data;
+ function profile(axis){
+  const length=axis==='x'?w:h,other=axis==='x'?h:w,arr=[];
+  for(let a=0;a<length;a++){
+   let hits=0,steps=0;
+   for(let b=2;b<other-2;b+=2){
+    const idx=axis==='x'?(b*w+a)*4:(a*w+b)*4;
+    const R=pixels[idx],G=pixels[idx+1],B=pixels[idx+2];
+    const dark=Math.max(R,G,B)<175||((R+G+B)/3<195&&Math.max(R,G,B)-Math.min(R,G,B)<55);
+    if(dark)hits++;steps++;
+   }
+   arr.push(steps?hits/steps:0)
+  }
+  return arr;
+ }
+ function bounds(axis,n){
+  const arr=profile(axis),size=arr.length;
+  // Suche nahe den erwarteten Zellgrenzen nach durchgehenden Linien.
+  const out=Array.from({length:n+1},(_,i)=>i*size/n),tolerance=Math.max(3,Math.floor(size/n*.30));let hits=0;
+  for(let i=1;i<n;i++){
+   const expected=i*size/n,from=Math.max(1,Math.floor(expected-tolerance)),to=Math.min(size-2,Math.ceil(expected+tolerance));
+   let best=expected,score=0;
+   for(let j=from;j<=to;j++){
+    const avg=(arr[j-1]+arr[j]+arr[j+1])/3;
+    if(avg>score){score=avg;best=j}
+   }
+   if(score>.34){out[i]=best;hits++}
+  }
+  // Wenn Linien nicht ausreichend sichtbar sind, die Grenzen nicht teilweise verschieben.
+  const detected=hits>=Math.ceil((n-1)*.65);
+  const chosen=detected?out:Array.from({length:n+1},(_,i)=>i*size/n);
+  return {values:chosen.map(v=>v+(axis==='x'?x0:y0)),detected,hits};
+ }
+ function make(orientation){
+  const nx=orientation==='rows'?count:9,ny=orientation==='rows'?9:count;
+  const xb=bounds('x',nx),yb=bounds('y',ny);
+  const ratio=(xb.hits+yb.hits)/Math.max(1,nx+ny-2);
+  // Bevorzugt erkennbare Tabellenlinien; bei fehlenden Linien Geometrie.
+  const geometry=orientation==='rows'?(h/w):(w/h);
+  return {orientation,xBounds:xb.values,yBounds:yb.values,detected:xb.detected||yb.detected,quality:ratio+Math.min(geometry,5)*.045};
+ }
+ if(preference!=='auto')return make(preference);
+ const a=make('rows'),b=make('cols');return a.quality>=b.quality?a:b;
+}
+
+async function recognizePaperCard(){
+ const out=el('paperResults');if(paperRegions.length!==2){out.textContent='Bitte beide Rahmen markieren.';return}
+ const orient=el('paperOrientation').value,count=Number(el('paperPlayers').value);
+ let worker;
+ try{
+  out.textContent='Lokale Tabellenanalyse und Handschrift-Erkennung werden vorbereitet …';
+  if(!window.Tesseract)await new Promise((ok,fail)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>fail(Error('OCR-Bibliothek konnte nicht geladen werden.'));document.head.append(sc)});
+  worker=await Tesseract.createWorker('eng');await worker.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'10'});
+  const source=document.createElement('canvas'),cv=el('paperCanvas');source.width=cv.width;source.height=cv.height;source.getContext('2d').drawImage(paperImage,0,0,source.width,source.height);
+  const results=Array.from({length:count},()=>Array(18).fill('')),uncertain=Array.from({length:count},()=>Array(18).fill(true));
+  const layouts=paperRegions.map(rect=>paperDetectLayout(source,rect,count,orient));
+  const layoutNote=document.createElement('p');layoutNote.textContent='Erkannte Tabellen: '+layouts.map((a,i)=>'Loch '+(i?'10–18':'1–9')+': '+(a.orientation==='rows'?'Zeilen':'Spalten')+' · '+(a.detected?'Linien gefunden':'gleichmäßige Aufteilung')).join(' | ');
+  const thumbs=Array.from({length:count},()=>Array(18).fill(''));
+  for(let h=0;h<18;h++)for(let pi=0;pi<count;pi++){
+   const k=h<9?0:1,local=h%9,rect=paperRegions[k];
+   // Erkannte Rastergrenzen statt starrer Gleichverteilung verwenden.
+   const layout=layouts[k],rows=layout.yBounds,cols=layout.xBounds;
+   const col=layout.orientation==='rows'?pi:local,row=layout.orientation==='rows'?local:pi;
+   const left=cols[col],right=cols[col+1],top=rows[row],bottom=rows[row+1];
+   const cw=right-left,ch=bottom-top,cx=(left+right)/2,cy=(top+bottom)/2;
+   const w=Math.max(8,cw*.79),ht=Math.max(8,ch*.79),tally={};
+   const original=document.createElement('canvas');original.width=90;original.height=90;const oc=original.getContext('2d');oc.fillStyle='#fff';oc.fillRect(0,0,90,90);oc.drawImage(source,Math.max(0,cx-w/2),Math.max(0,cy-ht/2),Math.min(w,source.width-Math.max(0,cx-w/2)),Math.min(ht,source.height-Math.max(0,cy-ht/2)),7,7,76,76);thumbs[pi][h]=original.toDataURL('image/png');
+   // Mehrere lokale Bildvarianten: Farbtinte, Graustufen, adaptive Schwelle.
+   // Keine feste Zahl erzwingen: bei widersprüchlichen Stimmen bleibt das Feld gelb.
+   const votes=[];
+   async function paperTry(pad,mode,threshold,shiftX=0,shiftY=0){
+    const crop=document.createElement('canvas');crop.width=160;crop.height=160;
+    const c=crop.getContext('2d',{willReadFrequently:true});c.fillStyle='#fff';c.fillRect(0,0,160,160);
+    const ww=Math.max(5,cw*pad),hh=Math.max(5,ch*pad);
+    const sx=Math.max(0,cx-ww/2+shiftX*cw),sy=Math.max(0,cy-hh/2+shiftY*ch);
+    const sw=Math.min(ww,source.width-sx),sh=Math.min(hh,source.height-sy);
+    if(sw<=0||sh<=0)return;
+    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+    c.drawImage(source,sx,sy,sw,sh,15,15,130,130);
+    if(mode!=='original'){
+     const dat=c.getImageData(0,0,160,160),d=dat.data;
+     // Papierfarbe anhand des Randes schätzen; rote/blaue Stifte separat hervorheben.
+     for(let i=0;i<d.length;i+=4){
+      const R=d[i],G=d[i+1],B=d[i+2];
+      const chroma=Math.max(R,G,B)-Math.min(R,G,B);
+      const red=R>G*1.10&&R>B*1.10&&R-G>18;
+      const blue=B>R*1.10&&B>G*1.06&&B-R>18;
+      const lum=.299*R+.587*G+.114*B;
+      let v;
+      if(mode==='ink')v=(red||blue||(lum<threshold&&chroma<32))?0:255;
+      else if(mode==='gray')v=lum<threshold?0:255;
+      else if(mode==='color')v=(red||blue)?0:255;
+      else v=Math.max(0,Math.min(255,(lum-128)*1.8+128));
+      d[i]=d[i+1]=d[i+2]=v;
+     }
+     c.putImageData(dat,0,0);
+    }
+    const response=await worker.recognize(crop);
+    const raw=response.data.text.trim().replace(/\s/g,'');
+    const value=raw.replace(/\D/g,'');
+    const conf=Number(response.data.confidence)||0;
+    if(/^([1-9]|1[0-5])$/.test(value))votes.push({value,conf,mode});
+   }
+   await paperTry(.82,'original',0);
+   await paperTry(.82,'ink',195);
+   await paperTry(.82,'gray',175);
+   // Zusätzliche Versuche nur bei fehlendem oder uneinheitlichem Ergebnis.
+   const firstValues=new Set(votes.map(v=>v.value));
+   if(votes.length<2||firstValues.size>1){
+    await paperTry(.94,'color',0);
+    await paperTry(.94,'gray',205);
+    if(votes.length<2||new Set(votes.map(v=>v.value)).size>1){
+     await paperTry(.70,'contrast',0);
+     await paperTry(.88,'ink',210,0,.045);
+    }
+   }
+   const scores={};for(const v of votes){
+    const weight=.7+Math.max(0,Math.min(100,v.conf))/100;
+    scores[v.value]=(scores[v.value]||0)+weight;
+   }
+   const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+   if(ranked.length){
+    results[pi][h]=ranked[0][0];
+    const total=ranked.reduce((sum,v)=>sum+v[1],0);
+    const agreement=votes.filter(v=>v.value===ranked[0][0]).length;
+    uncertain[pi][h]=agreement<2||ranked[0][1]/total<.72;
+   }
+   out.textContent=`Verbesserte Handschrift-OCR: Loch ${h+1}, Spieler ${pi+1} (${h*count+pi+1}/${18*count})`;
+  }
+  out.innerHTML='<h3>Ergebnisse prüfen und zuordnen</h3><p>Handgeschriebene Zahlen werden möglicherweise falsch gelesen. Vergleiche deshalb <strong>jedes Feld mit dem angezeigten Originalausschnitt</strong>. Gelb = unsicher oder leer. Nichts wird automatisch gespeichert.</p>';
+  out.append(layoutNote);
+  for(let pi=0;pi<count;pi++){
+   const section=document.createElement('section');section.style='padding:12px;margin:10px 0;border:1px solid #ccd;border-radius:9px';const nickname=el('paperName'+pi)?.value.trim()||'Spieler '+(pi+1);
+   const title=document.createElement('h4');title.textContent=nickname+' – 18 Löcher';section.append(title);
+   const sel=document.createElement('select');sel.innerHTML='<option value="">Spieler zuordnen …</option>'+db.players.map(p=>`<option value="${p.id}">${html(p.name)}</option>`).join('');const match=db.players.find(p=>p.name.toLowerCase()===nickname.toLowerCase());if(match)sel.value=match.id;section.append(sel);
+   const grid=document.createElement('div');grid.style='display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px;margin-top:10px';
+   results[pi].forEach((value,h)=>{const lab=document.createElement('label');lab.style='font-size:12px;padding:4px;border:1px solid #ddd;border-radius:5px';lab.textContent='Loch '+(h+1);const preview=document.createElement('img');preview.src=thumbs[pi][h];preview.alt='Originalausschnitt Loch '+(h+1);preview.style='display:block;width:100%;height:65px;object-fit:contain;background:white;margin:3px 0';lab.append(preview);const inp=document.createElement('input');inp.type='number';inp.min='1';inp.max='20';inp.value=value;inp.style='width:100%;min-width:0;padding:4px'+(uncertain[pi][h]?';background:#fff0b5':'');lab.append(inp);grid.append(lab)});section.append(grid);
+   const btn=document.createElement('button');btn.className='btn primary';btn.style='margin-top:10px';btn.textContent='Geprüfte 18 Werte übernehmen';btn.onclick=()=>{const id=Number(sel.value);if(!id){alert('Bitte Spieler auswählen.');return}const inputs=[...grid.querySelectorAll('input')],vals=inputs.map(i=>Number(i.value));if(vals.some((v,i)=>!inputs[i].value||!Number.isInteger(v)||v<1||v>20)){alert('Bitte alle 18 Werte kontrollieren und ergänzen.');return}if(!confirm('18 Werte für '+pById(id).name+' übernehmen?'))return;db.rounds[r].scores[id]=vals;save();alert('Ergebnisse gespeichert.')};section.append(btn);out.append(section)
+  }
+ }catch(e){out.textContent='Handschrift-Erkennung fehlgeschlagen: '+e.message}finally{if(worker)await worker.terminate()}
+}
+
+// Bei Ein- und Zwei-Spieler-Exporten können die Ergebniszeilen anders liegen.
+// Die beiden Zahlen pro Spieler bezeichnen die Y-Mittelpunkte der vorderen/hinteren Neun
+// in Prozent der Bildhöhe; Vorschau und Feinkorrektur erfolgen ohne Datenänderung.
+function ocrLayoutControls(){
+ const host=el('ocrLayoutAdjust');if(!host)return;
+ const n=Number(el('ocrPlayers').value);
+ if(n>=3){host.innerHTML='';return}
+ const defaults=n===1?[[69.7,79.8]]:[[39.8,45.1],[71.2,76.8]];
+ host.innerHTML='<p class="muted">Bei 1–2 Spielern: Position der beiden Ergebniszeilen im Foto anpassen, falls die automatische Zuordnung nicht passt. Werte sind Prozent der Bildhöhe.</p>'+defaults.map((ys,i)=>`<div class="actions"><strong>Spieler ${i+1}</strong><label>Loch 1–9: <input id="ocrY${i}a" type="number" min="5" max="95" step="0.2" value="${ys[0]}" style="width:75px"> %</label><label>Loch 10–18: <input id="ocrY${i}b" type="number" min="5" max="95" step="0.2" value="${ys[1]}" style="width:75px"> %</label></div>`).join('')+'<p class="note">Diese Positionen sind Startwerte, keine bestätigten 18Birdies-Layouts. Bei falschen Ergebnissen bitte anpassen und erneut erkennen.</p>';
+}
+async function recognizeScorecard(){
+ retainedOcrResult=null;
+ const box=el('ocrResult');
+ if(!scorePhotoFile){box.textContent='Bitte zuerst ein Scorekartenbild auswählen.';return}
+ const count=Number(el('ocrPlayers').value);
+ box.textContent='Erkennung wird vorbereitet …';
+ // Sofort sichtbare, editierbare Ergebnistabellen: auch wenn die OCR lange benötigt.
+ const live=document.createElement('div');live.id='ocrLiveTables';
+ // Eigenständige Bildvorschau innerhalb der OCR-Prüfung: bleibt auch bei Änderungen
+ // an den Ergebnisfeldern sichtbar, ohne die ursprüngliche Bildauswahl zu verändern.
+ if(scorePhotoUrl){
+   const preview=document.createElement('div');preview.className='agc-ocr-image-preview';
+   const previewLabel=document.createElement('strong');previewLabel.textContent='📷 Original-Scorekarte – zum Abgleichen';
+   const previewImg=document.createElement('img');previewImg.alt='Originalbild zur OCR-Kontrolle';previewImg.src=scorePhotoUrl;
+   previewImg.style.cssText='display:block;width:100%;height:auto;max-height:300px;object-fit:contain;margin:6px auto';
+   preview.append(previewLabel,previewImg);live.append(preview);
+ }
+
+ const progress=document.createElement('p');progress.id='ocrLiveProgress';progress.setAttribute('role','status');
+ const liveSections=document.createElement('div');
+ const liveInputs=[];const liveNames=[];const liveAssignments=[];
+ for(let pi=0;pi<count;pi++){
+  const section=document.createElement('section');section.style='margin:12px 0;padding:12px;border:1px solid #b7c9bd;border-radius:10px;background:#fff';
+  const h=document.createElement('h3');h.textContent='Spieler '+(pi+1);section.append(h);
+  const nameLabel=document.createElement('label');nameLabel.textContent='Name aus 18Birdies (bearbeitbar)';
+  const nameInput=document.createElement('input');nameInput.type='text';nameInput.placeholder='Spielernamen eingeben';nameInput.style='display:block;width:100%;margin:5px 0';nameLabel.append(nameInput);section.append(nameLabel);liveNames.push(nameInput);
+  const assignLabel=document.createElement('label');assignLabel.textContent='Zuordnung zum Turnierspieler';
+  const select=document.createElement('select');select.style='display:block;width:100%;margin:5px 0 12px';
+  const empty=document.createElement('option');empty.value='';empty.textContent='Spieler auswählen';select.append(empty);
+  db.players.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;select.append(o)});
+  nameInput.addEventListener('change',()=>{const found=db.players.find(p=>p.name.toLocaleLowerCase('de')===nameInput.value.trim().toLocaleLowerCase('de'));if(found)select.value=String(found.id)});
+  assignLabel.append(select);section.append(assignLabel);liveAssignments.push(select);
+  const grid=document.createElement('div');grid.style='display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;overflow-x:auto';
+  const inputs=[];
+  const plausibility=document.createElement('p');
+  plausibility.setAttribute('role','alert');
+  plausibility.style='color:#a12727;font-weight:700;white-space:pre-line';
+  const checkPlausibility=()=>{
+    const holes=db.rounds[r]?.holes||[];
+    const warnings=inputs.flatMap((field,i)=>{
+      if(field.value==='')return [];
+      const score=Number(field.value), par=Number(holes[i]?.par)||4;
+      if(!Number.isInteger(score)||score<1||score>20)return [`Loch ${i+1}: ungültiger Score ${field.value}`];
+      if(score===1)return [`Loch ${i+1}: Hole-in-one (1 Schlag) – bitte unbedingt prüfen (Par ${par}).`];
+      if(score<par-2)return [`Loch ${i+1}: ${score} Schläge bei Par ${par} – ungewöhnlich, bitte prüfen.`];
+      if(score>par+5)return [`Loch ${i+1}: ${score} Schläge bei Par ${par} – hoher Score, bitte prüfen.`];
+      return [];
+    });
+    plausibility.textContent=warnings.length?'⚠ Plausibilitätsprüfung:\\n'+warnings.join('\\n'):'';
+    return warnings;
+  };
+  for(let hole=0;hole<18;hole++){
+   const label=document.createElement('label');label.textContent='Loch '+(hole+1);label.style='font-size:12px;min-width:0;text-align:center';
+   const input=document.createElement('input');input.type='number';input.min='1';input.max='20';input.style='width:100%;min-width:0;padding:5px;background:#fff4d1;font-size:16px;text-align:center';input.placeholder='–';
+   input.addEventListener('input',()=>{input.dataset.manual='1';input.style.background='#e1f3e8';checkPlausibility()});
+   label.append(input);grid.append(label);inputs.push(input);
+  }
+  liveInputs.push(inputs);section.append(grid,plausibility);
+  // Eine ausdrückliche Freigabe pro Spieler, auch wenn die OCR fehlerfrei war.
+  const approval=document.createElement('button');approval.type='button';approval.className='btn primary';
+  approval.style='margin-top:12px;width:100%';approval.textContent='✓ Alle 18 Löcher geprüft – Spieler bestätigen';
+  const approvalStatus=document.createElement('p');approvalStatus.setAttribute('role','status');
+  section.dataset.approved='0';
+  const invalidate=()=>{if(section.dataset.approved==='1'){section.dataset.approved='0';approvalStatus.textContent='Änderung erkannt: bitte Spieler erneut bestätigen.';}approval.classList.remove('agc-approved');approval.disabled=false;approval.textContent='✓ Alle 18 Löcher geprüft – Spieler bestätigen';updateApprovals()};
+  inputs.forEach(field=>field.addEventListener('input',invalidate));
+  nameInput.addEventListener('input',invalidate);select.addEventListener('change',invalidate);
+  approval.onclick=()=>{
+    const vals=inputs.map(x=>x.value.trim()===''?NaN:Number(x.value));
+    if(!select.value||!pById(Number(select.value))){alert('Bitte zuerst den Turnierspieler zuordnen.');return}
+    if(vals.some(v=>!Number.isInteger(v)||v<1||v>20)){alert('Bitte alle 18 Löcher kontrollieren und fehlende Werte ergänzen.');return}
+    const others=[...liveSections.children].filter(sec=>sec!==section&&sec.dataset.approved==='1');
+    if(others.some(sec=>sec.querySelector('select')?.value===select.value)){alert('Dieser Turnierspieler ist bereits einem anderen Spieler zugeordnet.');return}
+    section.dataset.approved='1';approval.classList.add('agc-approved');approval.disabled=true;approval.textContent='✓ Spieler geprüft und bestätigt';approvalStatus.textContent='✓ Spieler '+(pi+1)+' vollständig geprüft.';
+    updateApprovals();
+    const next=[...liveSections.children].findIndex(sec=>sec.dataset.approved!=='1');
+    if(next>=0)switchPlayer(next);
+    else {bulk.scrollIntoView({behavior:'smooth',block:'center'});}
+  };
+  section.append(approval,approvalStatus);liveSections.append(section);
+ }
+ // Einheitliche Spieler-Navigation und gemeinsame Übernahme wie im OCR-Training.
+ const nav=document.createElement('div');nav.className='actions';nav.id='agcScorePlayerNav';
+ const switchPlayer=(index)=>{
+   [...liveSections.children].forEach((sec,i)=>sec.hidden=i!==index);
+   [...nav.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('primary',i===index));
+ };
+ for(let pi=0;pi<count;pi++){
+   const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Spieler '+(pi+1);
+   b.onclick=()=>switchPlayer(pi);nav.append(b);
+ }
+ const bulk=document.createElement('button');bulk.type='button';bulk.className='btn primary';bulk.textContent='✓ Alle geprüften Spieler in Scorekarte übernehmen';
+ const bulkStatus=document.createElement('p');bulkStatus.setAttribute('role','status');
+ const updateApprovals=()=>{
+   const sections=[...liveSections.children],complete=sections.every(sec=>sec.dataset.approved==='1');
+   bulk.disabled=!complete || bulk.dataset.saved==='1';
+   bulk.classList.toggle('primary',complete && bulk.dataset.saved!=='1');
+   bulk.textContent=bulk.dataset.saved==='1'?'✓ Erfolgreich in der Cloud gespeichert':complete?'Alle geprüften Scores speichern':'🔒 Erst alle Spieler bestätigen ('+sections.filter(sec=>sec.dataset.approved==='1').length+'/'+sections.length+')';
+   if(!bulk.dataset.saved)bulk.classList.toggle('agc-ready',complete);
+   if(!complete){bulk.classList.remove('agc-saved');bulk.dataset.saved='';}
+   [...nav.querySelectorAll('button')].forEach((button,i)=>{button.textContent=(sections[i].dataset.approved==='1'?'✓ ':'')+'Spieler '+(i+1)});
+   if(complete && bulk.dataset.saved!=='1' && !cloudWriteBusy)bulkStatus.textContent='Alle Spieler geprüft. Jetzt die Ergebnisse gemeinsam speichern.';
+ };
+
+ bulk.onclick=async()=>{
+   const sections=[...liveSections.children], entries=[],used=new Set(),roundIndex=r;
+   if(sections.some(sec=>sec.dataset.approved!=='1')){alert('Bitte zuerst jeden Spieler ausdrücklich bestätigen.');updateApprovals();return}
+   for(let pi=0;pi<sections.length;pi++){
+     const sec=sections[pi],sel=sec.querySelector('select'),pid=Number(sel?.value);
+     const fields=[...sec.querySelectorAll('input[type="number"]')].slice(0,18);
+     const vals=fields.map(x=>x.value.trim()===''?NaN:Number(x.value));
+     if(!pid||!pById(pid)){switchPlayer(pi);alert('Bitte Spieler '+(pi+1)+' einem Turnierspieler zuordnen.');return}
+     if(used.has(pid)){switchPlayer(pi);alert('Ein Turnierspieler wurde mehrfach zugeordnet.');return}
+     if(vals.length!==18||vals.some(v=>!Number.isInteger(v)||v<1||v>20)){switchPlayer(pi);alert('Bitte alle 18 Schlagzahlen für Spieler '+(pi+1)+' prüfen.');return}
+     used.add(pid);entries.push({pid,vals,name:pById(pid).name});
+   }
+   if(!confirm('Alle '+entries.length+' geprüften Scorekarten für Runde '+(roundIndex+1)+' speichern? Bestehende Werte werden überschrieben.'))return;
+   if(cloudWriteBusy){alert('Eine andere Cloud-Speicherung läuft.');return}
+   bulk.disabled=true;bulk.dataset.saved='';bulk.classList.remove('agc-saved');cloudWriteBusy=true;let done=0;
+   try{
+     for(const entry of entries){
+       const hasCloud=Boolean(cloudPlayers[entry.pid]&&cloudRounds[roundIndex]);
+       if(!hasCloud)throw Error('Keine Cloud-Zuordnung für '+entry.name+'. Nichts lokal als Cloud-Erfolg ausgeben.');
+       for(let i=0;i<18;i++){
+         bulkStatus.textContent='Speichere '+entry.name+', Loch '+(i+1)+'/18 …';
+         const k=`${roundIndex}:${entry.pid}:${i+1}`;
+         const result=await cloudRequest({action:'save_score',player_id:cloudPlayers[entry.pid],round_id:cloudRounds[roundIndex],hole_number:i+1,strokes:entry.vals[i],expected_revision:cloudRevisions[k]??0,changed_by:golfSession?.player_name||'Golf Cup OCR'});
+         cloudRevisions[k]=result.revision??result.score?.revision??((cloudRevisions[k]??0)+1);
+         const arr=db.rounds[roundIndex].scores[entry.pid]||Array(18).fill('');arr[i]=entry.vals[i];db.rounds[roundIndex].scores[entry.pid]=arr;
+         done++;
+       }
+       save();
+     }
+     bulk.dataset.saved='1';bulk.disabled=true;bulk.classList.remove('agc-ready');bulk.classList.add('agc-saved');bulk.textContent='✓ Erfolgreich in der Cloud gespeichert';bulkStatus.textContent='✓ '+entries.length+' Spieler, '+done+' Lochscores in Supabase gespeichert.';
+     setCloudStatus(bulkStatus.textContent);
+   }catch(e){save();bulk.dataset.saved='';bulk.classList.remove('agc-saved');bulkStatus.textContent='⚠ '+done+' Lochscores gespeichert; Vorgang gestoppt: '+e.message+' Bitte Cloud-Daten aktualisieren und prüfen.';}
+   finally{cloudWriteBusy=false;updateApprovals();if(bulk.dataset.saved==='1'){bulk.textContent='✓ Erfolgreich in der Cloud gespeichert';bulk.disabled=true;}else if(done>0){bulk.disabled=true;bulk.textContent='⚠ Teilweise gespeichert – Cloud prüfen';bulk.classList.remove('agc-ready');}}
+ };
+ const toolbar=document.createElement('div');toolbar.id='agcScoreCompactToolbar';
+ toolbar.append(nav,bulk);live.prepend(toolbar);live.append(bulkStatus);switchPlayer(0);updateApprovals();
+ progress.textContent='Erkennung startet. Die Tabellen können bereits bearbeitet werden.';
+ live.append(progress,liveSections);box.replaceChildren(live);
+ const updateProgress=(message)=>{progress.textContent=message};
+
+ let worker=null,img=null;
+ try{
+  if(!window.Tesseract)await new Promise((ok,fail)=>{let sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>fail(Error('OCR-Bibliothek konnte nicht geladen werden. Internetverbindung prüfen.'));document.head.appendChild(sc)});
+  img=await loadScoreImage(scorePhotoFile);
+  const ratio=img.width/img.height;
+  if(ratio<0.7){updateProgress('Bitte den direkten 18Birdies-Export verwenden.');return}
+  if(ratio<0.72||ratio>0.95){updateProgress('Das Bildformat passt nicht zum 18Birdies-Direktexport.');return}
+  // Namen werden aus dem linken Namensbereich der 18Birdies-Karte gelesen.
+  // Bei unsicherer OCR bleiben sie in der Vorschau editierbar.
+  const fallbackNames=Array.from({length:count},(_,i)=>'Spieler '+(i+1));
+  const names=[...fallbackNames];
+  const ys=count===3?[[466,541],[749,825],[1025,1101]]:count===4?[[428,505],[643,719],[859,934],[1072,1148]]:Array.from({length:count},(_,i)=>[Number(el('ocrY'+i+'a').value)*13.55,Number(el('ocrY'+i+'b').value)*13.55]);
+  // Referenz: vom Nutzer gelieferte 18Birdies-Exporte (1089 × 1355).
+  // Ein Spieler: zwei breite Zeilen; zwei Spieler: zwei getrennte Blöcke.
+  const xs=count===1?[94,195,295,394,495,595,696,795,895]:[210,281,352,423,493,564,635,705,776];
+  const rows=names.map(()=>Array(18).fill(''));
+  const confidence=names.map(()=>Array(18).fill(''));
+  worker=await Tesseract.createWorker('eng');
+  // Separate Namens-OCR: kein Eingriff in die bewährte Ziffernerkennung.
+  // Mehrere linke Textbereiche prüfen; nur plausible Buchstabennamen übernehmen.
+  const nameCandidates=[];
+  await worker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüß -',tessedit_pageseg_mode:'7'});
+  for(let pi=0;pi<count;pi++){
+   const cy=(count===1?492:count===2?(pi===0?620:1065):ys[pi][0])*img.height/1355;
+   let best='';
+   for(const region of (count===1?[{x:625,w:450,h:70},{x:620,w:460,h:100}]:[{x:12,w:175,h:54},{x:8,w:195,h:78}])){
+    const cv=document.createElement('canvas');cv.width=520;cv.height=130;
+    const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,520,130);
+    const sx=region.x*img.width/1089,sw=region.w*img.width/1089,sh=region.h*img.height/1355;
+    ctx.drawImage(img,sx,cy-sh/2,sw,sh,0,0,520,130);
+    const result=await worker.recognize(cv);
+    const candidate=result.data.text.replace(/[^A-Za-zÄÖÜäöüß -]/g,' ').replace(/\s+/g,' ').trim();
+    const cleaned=count===1?candidate.replace(/['’]?s Round.*$/i,'').trim():candidate;
+    if(cleaned.length>best.length&&cleaned.length>=2&&cleaned.length<=36)best=cleaned;
+   }
+   nameCandidates.push(best);
+   if(best){names[pi]=best;if(!liveNames[pi].value)liveNames[pi].value=best;const match=db.players.find(p=>p.name.toLocaleLowerCase('de')===best.toLocaleLowerCase('de'));if(match&&!liveAssignments[pi].value)liveAssignments[pi].value=String(match.id)}
+  }
+  await worker.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'10'});
+
+  for(let pi=0;pi<count;pi++)for(let hole=0;hole<18;hole++){
+   updateProgress(`Lese ${names[pi]}: Loch ${hole+1}/18 (${pi*18+hole+1}/${count*18}). Ergebnisse erscheinen fortlaufend unten.`);
+   const cx=xs[hole%9]*img.width/1089,cy=ys[pi][Math.floor(hole/9)]*img.height/1355;
+   const votes=[];
+   for(const variant of (count===1?[{w:48,h:55,t:145},{w:40,h:48,t:175},{w:53,h:60,t:205}]:[{w:30,h:38,t:145},{w:25,h:32,t:175},{w:35,h:43,t:205}])){
+    const cv=document.createElement('canvas');cv.width=144;cv.height=144;
+    const ctx=cv.getContext('2d',{willReadFrequently:true});
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,144,144);
+    const w=variant.w*img.width/1089,h=(variant.h+(count===3&&pi===2?12:0))*img.height/1355;
+    const cropY=cy+(count===3&&pi===2?5*img.height/1355:0);
+    ctx.drawImage(img,cx-w/2,cropY-h/2,w,h,16,12,112,120);
+    const data=ctx.getImageData(0,0,144,144);
+    for(let k=0;k<data.data.length;k+=4){
+     const v=Math.min(data.data[k],data.data[k+1],data.data[k+2])>variant.t?0:255;
+     data.data[k]=data.data[k+1]=data.data[k+2]=v;
+    }
+    ctx.putImageData(data,0,0);
+    const result=await worker.recognize(cv);
+    const raw=result.data.text.trim().replace(/[^0-9]/g,'');
+    if(/^([1-9]|1[0-5])$/.test(raw))votes.push(Number(raw));
+   }
+   // Zusatztest nur für Ralphs Loch 1 und 18; alle anderen Felder bleiben unverändert.
+   // Die tiefer sitzende Ziffer erhält einen nach unten versetzten, großzügigen Ausschnitt.
+   if(count===3&&pi===2&&(hole===0||hole===17)&&votes.length===0){
+    const specialVotes=[];
+    for(const mode of ['kontrast205','kontrast205-tiefer','original']){
+     const cv=document.createElement('canvas');cv.width=144;cv.height=144;
+     const ctx=cv.getContext('2d',{willReadFrequently:true});
+     ctx.fillStyle='#fff';ctx.fillRect(0,0,144,144);
+     const w=35*img.width/1089,h=60*img.height/1355;
+     const shift=(mode==='kontrast205-tiefer'?11:8)*img.height/1355;
+     ctx.drawImage(img,cx-w/2,cy+shift-h/2,w,h,22,12,100,120);
+     if(mode!=='original'){
+      const data=ctx.getImageData(0,0,144,144);
+      for(let k=0;k<data.data.length;k+=4){
+       const v=Math.min(data.data[k],data.data[k+1],data.data[k+2])>205?0:255;
+       data.data[k]=data.data[k+1]=data.data[k+2]=v;
+      }
+      ctx.putImageData(data,0,0);
+     }
+     const result=await worker.recognize(cv);
+     const raw=result.data.text.trim().replace(/[^0-9]/g,'');
+     if(/^([1-9]|1[0-5])$/.test(raw))specialVotes.push(Number(raw));
+    }
+    const counts={};specialVotes.forEach(v=>counts[v]=(counts[v]||0)+1);
+    const agreed=Object.entries(counts).filter(([digit,n])=>n>=2);
+    if(agreed.length===1){
+     rows[pi][hole]=Number(agreed[0][0]);
+     confidence[pi][hole]='Zusatztest: zweimal erkannt – bitte prüfen';
+    }
+   }
+   // Vier-Spieler-Layout: gezielte Zusatzprüfung bei leeren, widersprüchlichen
+   // oder als 7 erkannten Feldern. Keine Änderung am Drei-Spieler-Verfahren.
+   let extraVotes=[];
+   if(count===4||count===1||count===2){
+    const tally0={};votes.forEach(v=>tally0[v]=(tally0[v]||0)+1);
+    const leading=Math.max(0,...Object.values(tally0));
+    const uncertain=votes.length===0||leading<2||votes.includes(7)||((count===1||count===2)&&votes.includes(5));
+    if(uncertain){
+     for(const spec of (count===1?[{w:48,h:65,dy:0,t:205},{w:50,h:65,dy:3,t:175},{w:44,h:60,dy:0,t:null}]:[{w:35,h:55,dy:5,t:205},{w:35,h:60,dy:9,t:205},{w:33,h:55,dy:5,t:null}])){
+      const cv=document.createElement('canvas');cv.width=144;cv.height=144;
+      const ctx=cv.getContext('2d',{willReadFrequently:true});
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,144,144);
+      const w=spec.w*img.width/1089,h=spec.h*img.height/1355;
+      const cropY=cy+spec.dy*img.height/1355;
+      ctx.drawImage(img,cx-w/2,cropY-h/2,w,h,18,12,108,120);
+      if(spec.t!==null){
+       const data=ctx.getImageData(0,0,144,144);
+       for(let k=0;k<data.data.length;k+=4){
+        const v=Math.min(data.data[k],data.data[k+1],data.data[k+2])>spec.t?0:255;
+        data.data[k]=data.data[k+1]=data.data[k+2]=v;
+       }
+       ctx.putImageData(data,0,0);
+      }
+      const result=await worker.recognize(cv);
+      const raw=result.data.text.trim().replace(/[^0-9]/g,'');
+      if(/^([1-9]|1[0-5])$/.test(raw))extraVotes.push(Number(raw));
+     }
+    }
+   }
+   if(votes.length){
+    const tally={};votes.forEach(v=>tally[v]=(tally[v]||0)+1);
+    const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+    rows[pi][hole]=Number(sorted[0][0]);
+    confidence[pi][hole]=sorted[0][1]>=2?'Mehrfach erkannt':'Unsicher – bitte prüfen';
+    if((count===4||count===1||count===2)&&extraVotes.length){
+     const et={};extraVotes.forEach(v=>et[v]=(et[v]||0)+1);
+     const agreed=Object.entries(et).filter(([v,n])=>n>=2);
+     if(agreed.length===1){
+      const candidate=Number(agreed[0][0]);
+      if(sorted[0][1]<2){
+       rows[pi][hole]=candidate;
+       confidence[pi][hole]='Zusatzprüfung – bitte kontrollieren';
+      }else if(candidate!==rows[pi][hole]){
+       confidence[pi][hole]='Widersprüchliche OCR – bitte kontrollieren';
+      }
+     }else if(new Set([...votes,...extraVotes]).size>1){
+      confidence[pi][hole]='Widersprüchliche OCR – bitte kontrollieren';
+     }
+    }
+   }else if((count===4||count===1||count===2)&&extraVotes.length){
+    const et={};extraVotes.forEach(v=>et[v]=(et[v]||0)+1);
+    const agreed=Object.entries(et).filter(([v,n])=>n>=2);
+    if(agreed.length===1){
+     rows[pi][hole]=Number(agreed[0][0]);
+     confidence[pi][hole]='Zusatzprüfung – bitte kontrollieren';
+    }else confidence[pi][hole]='Nicht eindeutig erkannt';
+   }else if(!rows[pi][hole]) confidence[pi][hole]='Nicht erkannt';
+   const cell=liveInputs[pi][hole];
+   if(cell && cell.dataset.manual!=='1'){
+    cell.value=rows[pi][hole]||'';
+    cell.title=confidence[pi][hole]||'Nicht erkannt';
+    cell.style.background=confidence[pi][hole]==='Mehrfach erkannt'?'#e1f3e8':'#fff4d1';
+   }
+  }
+  liveInputs.forEach(fields=>fields.forEach(field=>field.dispatchEvent(new Event('input',{bubbles:false}))));
+  updateProgress(`Erkennung abgeschlossen: ${count*18} Lochfelder verarbeitet. Bitte alle Werte und Spielernamen kontrollieren und pro Spieler „Geprüfte Werte übernehmen“ klicken.`);
+ }catch(e){updateProgress('Erkennung unterbrochen: '+e.message+' — Bereits erkannte Werte und die Korrekturtabellen bleiben verfügbar.')}
+ finally{if(worker)await worker.terminate();if(img&&img.close)img.close()}
+}
+async function diagnoseRalph(){
+ const box=el('ocrResult');
+ if(!scorePhotoFile){box.textContent='Bitte zuerst die Neckartal-Scorekarte hochladen.';return}
+ if(Number(el('ocrPlayers').value)!==3){box.textContent='Bitte das Format 3 Spieler wählen.';return}
+ let img=null;
+ try{
+  img=await loadScoreImage(scorePhotoFile);
+  const ratio=img.width/img.height;
+  if(ratio<0.72||ratio>0.95){box.textContent='Dieses Bildformat passt nicht zum 18Birdies-Direktexport.';return}
+  box.innerHTML='';
+  const h=document.createElement('h3');h.textContent='Ralph – Diagnose Loch 1 und 18';box.append(h);
+  const intro=document.createElement('p');intro.textContent='Für jedes Loch siehst du den großzügigen Originalausschnitt und alle drei OCR-Bilder der unveränderten Erkennung aus Version 2.2. Die OCR-Bilder sind schwarz-weiß. Es werden keine Scores gespeichert.';box.append(intro);
+  const xs=[210,281,352,423,493,564,635,705,776],ys=[1025,1101];
+  const grid=document.createElement('div');grid.style='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px';box.append(grid);
+  for(const hole of [0,17]){
+   const cx=xs[hole%9]*img.width/1089,cy=ys[Math.floor(hole/9)]*img.height/1355;
+   const tile=document.createElement('div');tile.style='padding:12px;border:1px solid #cbd5cb;border-radius:10px;background:white';grid.append(tile);
+   const heading=document.createElement('h3');heading.textContent='Loch '+(hole+1);tile.append(heading);
+   function addCanvas(label,canvas){const l=document.createElement('div');l.textContent=label;l.style='font-size:13px;font-weight:600;margin:8px 0 3px';tile.append(l);canvas.style='display:block;width:144px;max-width:100%;height:auto;border:1px solid #ccc;image-rendering:auto';tile.append(canvas)}
+   const original=document.createElement('canvas');original.width=144;original.height=144;
+   const oc=original.getContext('2d');oc.fillStyle='#fff';oc.fillRect(0,0,144,144);
+   oc.drawImage(img,cx-42*img.width/1089,cy-42*img.height/1355,84*img.width/1089,84*img.height/1355,0,0,144,144);
+   addCanvas('Original – größerer Ausschnitt',original);
+   for(const variant of (count===1?[{w:48,h:55,t:145},{w:40,h:48,t:175},{w:53,h:60,t:205}]:[{w:30,h:38,t:145},{w:25,h:32,t:175},{w:35,h:43,t:205}])){
+    const cv=document.createElement('canvas');cv.width=144;cv.height=144;
+    const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,144,144);
+    const w=variant.w*img.width/1089,h=(variant.h+12)*img.height/1355;
+    const cropY=cy+5*img.height/1355;
+    ctx.drawImage(img,cx-w/2,cropY-h/2,w,h,16,12,112,120);
+    const data=ctx.getImageData(0,0,144,144);
+    for(let k=0;k<data.data.length;k+=4){const v=Math.min(data.data[k],data.data[k+1],data.data[k+2])>variant.t?0:255;data.data[k]=data.data[k+1]=data.data[k+2]=v}
+    ctx.putImageData(data,0,0);
+    addCanvas('OCR – Kontrast '+variant.t,cv);
+   }
+  }
+ }catch(e){box.textContent='Diagnose fehlgeschlagen: '+e.message}
+ finally{if(img&&img.close)img.close()}
+}
+
+const officialCourseData=[
+ {tee:'Gelb',cr:69.4,slope:128,par:[5,3,4,4,5,3,5,3,4,4,4,3,4,4,4,5,3,5],si:[15,7,1,3,11,17,13,5,9,14,8,4,2,10,6,12,18,16],source:'https://www.golfify.io/courses/la-hacienda-alcaidesa-links-golf-resort-links-course',note:'Sekundärquelle Golfify; vor Ort gegenprüfen',verified:false},
+ {tee:'Gelb',cr:70.5,slope:128,par:[4,4,4,4,3,5,5,3,4,4,4,4,4,3,5,3,4,4],si:[11,3,13,5,17,1,15,9,7,14,6,2,10,12,8,18,16,4],source:'https://rfegolf.es/club/el-paraiso-golf-club',note:'RFEG; Abschlag vor Übernahme prüfen',verified:true},
+ {tee:'Gelb',cr:72.4,slope:139,par:[4,5,4,3,5,4,4,3,4,4,4,3,4,5,4,4,3,5],si:[14,4,12,10,6,2,18,16,8,3,11,15,13,1,9,7,17,5],source:'https://rfegolf.es/club/los-naranjos-golf-club',note:'RFEG; gelber Abschlag 6154 m',verified:true},
+ {tee:'Gelb',cr:71.5,slope:136,par:[5,4,4,4,4,3,4,3,5,5,4,4,3,5,4,4,3,4],si:[9,5,13,11,1,7,15,17,3,6,4,18,12,2,8,10,16,14],source:'https://rfegolf.es/club/calanova-golf-club',note:'RFEG; gelber Abschlag 5763 m',verified:true},
+ {tee:'Gelb',cr:null,slope:null,par:[4,5,4,4,3,5,3,4,4,4,4,4,5,4,3,5,3,4],si:[10,5,9,3,14,12,18,1,16,8,6,13,11,2,7,15,17,4],source:'https://www.lareservaclubsotogrande.com/hole-by-hole/',note:'Club bestätigt Par und HCP; CR/Slope für Gelb noch nicht eindeutig verifiziert',verified:false},
+ {tee:'Gelb',cr:69.1,slope:130,par:[4,4,4,4,4,4,3,4,4,4,4,5,3,5,3,4,4,4],si:[11,12,13,9,1,10,15,6,3,7,2,5,18,4,17,14,16,8],source:'https://rfegolf.es/club/cabopino-golf-marbella',note:'RFEG; gelber Abschlag 5193 m',verified:true}
+];
+function applyOfficialCourse(){const c=officialCourseData[r];if(!c)return;if(!confirm('Veröffentlichte Platzdaten für '+db.rounds[r].course+' übernehmen? Bereits bearbeitete CR-, Slope-, Par- und HCP-Werte werden ersetzt. Die Ergebnisse der Spieler bleiben erhalten.'))return;const x=db.rounds[r];x.tees=c.tee;x.cr=c.cr??'';x.slope=c.slope??'';x.holes=c.par.map((par,i)=>({par,si:c.si[i]}));x.holesVerified=!!c.verified;x.courseDataSource=c.source;x.courseDataNote=c.note;save();render();}
+function places(){let round=db.rounds[r],parTotal=round.holes.reduce((n,h)=>n+Number(h.par||0),0);let complete=!!round.cr&&!!round.slope&&!!round.holesVerified;return `<div class="panel"><h2>⛳ Platzdaten & Spielvorgaben</h2><div class="actions"><label>Spieltag <select onchange="r=+this.value;render()">${opts(db.rounds.map((x,i)=>[i,(i+1)+' · '+x.course]),r)}</select></label></div><div class="grid"><label>Platzname<input id="roundCourse" value="${html(round.course)}"></label><label>Zusatzspiel<select id="roundChallenge">${opts(challenges.map(x=>[x,x]),round.challenge)}</select></label></div><div class="actions"><button class="btn primary" onclick="saveRoundDetails()">Runde / Zusatzspiel speichern</button></div><p class="note"><strong>Veröffentlichte Platzdaten:</strong> ${html(officialCourseData[r].note)}. <a href="${officialCourseData[r].source}" target="_blank" rel="noopener noreferrer">Quelle ansehen</a>.</p><div class="actions"><button class="btn" onclick="applyOfficialCourse()">📥 Platzdaten aus Quelle übernehmen</button></div><p class="note">Bitte vor der ersten Wertung den gespielten Abschlag kontrollieren. Ohne Übernahme können die bestehenden Par- und HCP/Stroke-Index-Zahlen Platzhalter sein. Trage die Angaben von der <strong>offiziellen Scorekarte des gewählten Abschlags</strong> ein und bestätige sie erst danach. Nicht bestätigte Werte sind keine Grundlage für eine verlässliche Netto-Wertung.</p><div class="grid"><label>Abschlag / Tee<input id="tee" value="${html(round.tees||'Gelb')}" placeholder="z. B. Gelb"></label><label>Course Rating (CR)<input id="cr" inputmode="decimal" value="${html(round.cr||'')}" placeholder="z. B. 71,2"></label><label>Slope Rating<input id="slope" type="number" min="55" max="155" value="${html(round.slope||'')}" placeholder="z. B. 130"></label><label>Par gesamt<input value="${parTotal}" disabled></label></div><p><strong>Status:</strong> ${complete?'✅ Platzdaten bestätigt':'⚠️ Platzdaten noch nicht vollständig bestätigt'}</p><div class="scroll"><table class="holes"><thead><tr><th>Loch</th>${round.holes.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody><tr><th>Par</th>${round.holes.map((h,i)=>`<td><input type="number" min="3" max="6" value="${h.par}" id="par${i}"></td>`).join('')}</tr><tr><th>HCP / SI</th>${round.holes.map((h,i)=>`<td><input type="number" min="1" max="18" value="${h.si}" id="si${i}"></td>`).join('')}</tr></tbody></table></div><label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="courseVerified" ${round.holesVerified?'checked':''} style="width:auto">Alle 18 Par- und HCP/SI-Werte anhand der offiziellen Platzkarte geprüft</label><div class="actions"><button class="btn primary" onclick="saveCourse()">Platzdaten speichern</button></div></div><div class="panel"><h2>Spielvorgaben je Spieler</h2><p class="muted">Berechnung nach Course Handicap = Handicap-Index × Slope / 113 + (CR − Par). Abweichende offizielle Spielvorgaben kannst du je Spieler manuell eintragen. Ein leeres Feld verwendet die Berechnung.</p>${table(['Spieler','Handicap-Index','Berechnete Vorgabe','Manuelle Vorgabe'],db.players.map(p=>{let cr=Number(round.cr),slope=Number(round.slope);let computed=round.cr&&round.slope?Math.round(p.hcp*slope/113+cr-parTotal):null;let manual=round.playingHcps?.[p.id]??'';return [html(p.name),fmt(p.hcp),computed===null?'CR / Slope fehlen':computed,`<input type="number" id="phcp${p.id}" style="width:90px" value="${html(manual)}" placeholder="Auto" aria-label="Spielvorgabe ${html(p.name)}">`] }))}<div class="actions"><button class="btn primary" onclick="savePlayingHcps()">Spielvorgaben speichern</button></div><p class="note">Hinweis: Eine abweichende Turnier-Spielvorgabe (z. B. mit Handicap-Allowance) kann von diesem Course Handicap abweichen. Hier bitte die tatsächlich für die Wertung geltende Vorgabe eintragen.</p></div>`}
+function saveRoundDetails(){const rd=db.rounds[r],name=el('roundCourse').value.trim(),challenge=el('roundChallenge').value;if(!name){alert('Bitte einen Platznamen eingeben.');return}if(!challenges.includes(challenge)){alert('Ungültiges Zusatzspiel.');return}rd.course=name;rd.challenge=challenge;save();render();alert('Runde aktualisiert. Tages- und Wochenwertung werden neu berechnet.')}function saveCourse(){let round=db.rounds[r],cr=el('cr').value.trim().replace(',','.'),slope=el('slope').value.trim();let hs=round.holes.map((_,i)=>({par:Number(el('par'+i).value),si:Number(el('si'+i).value)}));if(hs.some(h=>!Number.isInteger(h.par)||h.par<3||h.par>6)||hs.map(h=>h.si).sort((a,b)=>a-b).some((n,i)=>n!==i+1)){alert('Bitte Par 3–6 und HCP/Stroke Index 1–18 jeweils genau einmal eingeben.');return}if(cr&&(!Number.isFinite(Number(cr))||Number(cr)<50||Number(cr)>85)){alert('Course Rating prüfen.');return}if(slope&&(!Number.isFinite(Number(slope))||Number(slope)<55||Number(slope)>155)){alert('Slope Rating prüfen.');return}round.holes=hs;round.cr=cr;round.slope=slope;round.tees=el('tee').value.trim()||'Gelb';round.holesVerified=el('courseVerified').checked;save();render();alert('Platzdaten gespeichert.')}
+function savePlayingHcps(){let round=db.rounds[r],values={};for(const p of db.players){let raw=el('phcp'+p.id).value.trim();if(raw==='')continue;let v=Number(raw);if(!Number.isInteger(v)||v< -20||v>80){alert('Ungültige Spielvorgabe für '+p.name);return}values[p.id]=v}round.playingHcps=values;save();render();alert('Spielvorgaben gespeichert.')}
+function golfIsAdmin(){return true} // Testversion 1.5: lokale Eingabebeschränkungen deaktiviert
+function golfOwnPlayer(id){return true} // Testversion 1.5
+function players(){let flight=db.flights[r]||'';return `<div class="panel"><h2>Spieler und feste Teams</h2><p class="muted">Als Spieler kannst du ausschließlich deinen eigenen Namen und Handicap-Index ändern. Teamzuordnung und Flights bearbeitet nur der Administrator.</p>${table(['Name','HCP-Index','Team'],db.players.map(p=>{const own=golfOwnPlayer(p.id),admin=golfIsAdmin();return [own?`<input aria-label="Spielername" value="${html(p.name)}" onchange="editPlayer(${p.id},'name',this.value)">`:html(p.name),own?`<input aria-label="Handicap" type="number" step="0.1" value="${p.hcp}" onchange="editPlayer(${p.id},'hcp',this.value)">`:fmt(p.hcp),admin?`<select onchange="editPlayer(${p.id},'team',this.value)">${opts([['Cadiz','Cádiz'],['Sevilla','Sevilla']],p.team)}</select>`:html(p.team)]}))}</div><div class="panel"><h2>Flights je Runde</h2><label>Runde <select onchange="r=+this.value;render()">${opts(db.rounds.map((x,i)=>[i,(i+1)+' · '+x.course]),r)}</select></label><p class="muted">Flight-Einteilung wird lokal gespeichert.</p>${golfIsAdmin()?`<textarea id="flights" rows="6" style="width:100%">${html(flight)}</textarea><div class="actions"><button class="btn primary" onclick="db.flights[r]=el('flights').value;save();alert('Flights gespeichert')">Flights speichern</button></div>`:`<p>${html(flight||'Noch keine Flights eingetragen.')}</p>`}</div>`}
+function editPlayer(id,k,v){if(!golfOwnPlayer(id)||(k==='team'&&!golfIsAdmin())||!['name','hcp','team'].includes(k)){alert('Keine Berechtigung, diese Spielerdaten zu ändern.');render();return}let p=pById(id);if(!p)return;if(k==='hcp'){v=Number(String(v).replace(',','.'));if(!Number.isFinite(v)||v< -10||v>54){alert('Ungültiger Handicap-Index');render();return}}if(k==='name'&&golfSession?.role==='player'){if(!String(v).trim()){alert('Name darf nicht leer sein');render();return}golfSession.player_name=String(v).trim();localStorage.setItem(GOLF_SESSION_KEY,JSON.stringify(golfSession))}p[k]=v;save();render()}
+function rules(){if(!golfIsAdmin())return `<div class="panel"><h2>Turnierregeln</h2><p>Die Regeln findest du in der Hilfe unter „Wertung und Spielformen“.</p></div>`;return `<div class="panel"><h2>⚙️ Turnierregeln · Administrator</h2><p>Die Einzelwertung zählt die fünf besten der sechs Runden. Die Teamwertung Cádiz gegen Sevilla läuft über die ersten fünf Runden.</p><h3>Wertung im Programm</h3><p>Brutto- und Netto-Stableford werden getrennt gewertet. Für die Platzierungen je Runde werden Punkte nach dem Schlüssel <strong>8 / 6 / 5 / 4 / 3 / 2 / 1 / 0 / 0</strong> vergeben; bei Gleichstand werden die betroffenen Platzierungspunkte geteilt. Die Teampunkte ergeben sich aus der Summe der Punkte aller Teamspieler. Dazu kommt das Zusatzspiel mit <strong>3 Punkten für den Sieg</strong>, <strong>1,5 : 1,5 bei Gleichstand</strong> oder 0 Punkten bei Niederlage.</p><p class="note">Die Auswahl unten ist eine bestehende Einstellung für die Anzahl bester Ergebnisse je Team/Tag. Die aktuelle Team-Pokal-Berechnung verwendet jedoch die Platzierungspunkte aller Spieler und nicht diese Auswahl. Die Einstellung ändert diese Team-Pokal-Berechnung derzeit nicht.</p><label>Beste Ergebnisse pro Team und Tag (für separate Berechnungen) <select id="countBest">${opts([1,2,3,4,5].map(x=>[x,x]),db.settings.countBest||4)}</select></label><div class="actions"><button class="btn primary" onclick="saveRules()">Einstellung speichern</button></div><p>Die Zusatzspiele sind unter <strong>❓ Hilfe → Spielformen</strong> mit Beispielen erläutert. Ihre Regeln sind in der App fest programmiert und derzeit nicht frei einstellbar.</p></div>`}
+function saveRules(){if(!golfIsAdmin()){alert('Nur der Administrator darf Turnierregeln ändern.');return}db.settings.countBest=Number(el('countBest').value);save();render();alert('Einstellung gespeichert.')}function helpPage(){return `<div class="panel"><h2>❓ Hilfe · Version 1.5.15 (Sitzungsfix)</h2><h3>1. Scorekarte erfassen</h3><p>Unter „Scorekarte“ zuerst Runde und Spieler auswählen. Die Schlagzahl direkt in das Feld des jeweiligen Lochs eingeben. Jede Änderung wird an Supabase übertragen; bei Problemen erscheint eine Fehlermeldung. Bitte vor dem Verlassen prüfen, dass die Speicherung bestätigt wurde.</p><h3>2. Korrigieren und löschen</h3><p>Eine falsche Zahl im selben Feld überschreiben. Um einen einzelnen Lochscore zu löschen, das Zahlenfeld vollständig leeren. Unter <strong>„Weitere Aktionen“</strong> kann jeder angemeldete Spieler die <strong>gesamte Scorekarte des ausgewählten Spielers und der ausgewählten Runde</strong> nach einer Sicherheitsabfrage löschen.</p><h3>3. Synchronisation</h3><p>Der Button <strong>„🔄 Aktualisieren“</strong> lädt die aktuellen Cloud-Ergebnisse auf PC und iPhone. Im Vordergrund gleicht die App die Lochscores zusätzlich regelmäßig ab. Die Datenbank ist für Lochscores maßgeblich. Bei einer Fehlermeldung nicht blind erneut überschreiben, sondern zuerst aktualisieren.</p><h3>4. Spielvorgaben und Fotos</h3><p>Die Spielvorgabe kann aus Handicap-Index, Course Rating und Slope berechnet oder für die gewählte Runde manuell eingetragen werden. Die Fotoerkennung für 18Birdies- und Papier-Scorekarten liefert Vorschläge: <strong>Jede erkannte Schlagzahl vor der Übernahme prüfen.</strong></p><h3>5. Einzel- und Teamwertung</h3><p><strong>Brutto-Stableford:</strong> Punkte ohne Handicap-Ausgleich. <strong>Netto-Stableford:</strong> Punkte mit den pro Loch zustehenden Vorgabeschlägen. Je Loch gilt: mindestens 0 Punkte, ansonsten 2 + Par + Vorgabeschläge − tatsächliche Schläge. Für die Einzelranglisten zählen die <strong>fünf besten von sechs</strong> Runden; je Runde werden für die Platzierungen Brutto und Netto getrennt 8, 6, 5, 4, 3, 2, 1, 0, 0 Punkte vergeben. Bei Gleichstand werden die entsprechenden Platzierungspunkte geteilt. Der Team-Pokal zählt die ersten fünf Runden: Die Platzierungspunkte der Teamspieler werden addiert; das Zusatzspiel bringt zusätzlich 3 Punkte (Sieg), 1,5 Punkte (Unentschieden) oder 0 Punkte (Niederlage).</p><h3>6. Spielformen – so rechnet diese App</h3><p>Für die Zusatzspiele wird an jedem Loch der <strong>beste Netto-Lochscore je Team</strong> verglichen, also die niedrigste Schlagzahl nach Abzug der Vorgabeschläge. Beispiel: Cádiz erzielt netto 4, Sevilla netto 5 – Cádiz gewinnt dieses Loch. Eine Zusatzspiel-Wertung erscheint erst, wenn alle teilnehmenden Spieler vollständige Scorekarten und gültige Spielvorgaben haben.</p><ul><li><strong>Bestball:</strong> An jedem Loch zählt der beste Netto-Score des Teams. Die App zählt die gewonnenen Löcher über alle 18 Löcher; das Team mit mehr gewonnenen Löchern gewinnt das Zusatzspiel. Beispiel: Cádiz gewinnt 10 Löcher, Sevilla 6, zwei sind geteilt → Cádiz gewinnt.</li><li><strong>Matchplay:</strong> Lochspiel mit dem besten Netto-Score je Team. Für jedes gewonnene Loch gibt es +1, für jedes verlorene −1, bei Gleichstand 0. Die Summe nach 18 Löchern entscheidet. Beispiel: +3 aus Sicht Cádiz → Cádiz gewinnt. In dieser App ist die Berechnung damit dem Bestball-Vergleich sehr ähnlich.</li><li><strong>Nassau:</strong> Drei Teilvergleiche: Löcher 1–9, Löcher 10–18 und alle 18 Löcher. In jedem Abschnitt gewinnt das Team mit mehr gewonnenen Löchern. Die App zählt die drei Abschnittsergebnisse (+1/−1/0) zusammen; das Gesamtergebnis entscheidet über die 3 Zusatzspielpunkte. Beispiel: Cádiz gewinnt die ersten neun und die Gesamtwertung, Sevilla die zweiten neun → Cádiz gewinnt Nassau 2:1 nach Teilwertungen.</li><li><strong>Sixes:</strong> Drei Abschnitte mit jeweils sechs Löchern: 1–6, 7–12 und 13–18. Jeder Abschnitt wird nach gewonnenen Löchern entschieden. Wer mehr Abschnitte gewinnt, erhält die 3 Zusatzspielpunkte. Beispiel: Cádiz gewinnt zwei Abschnitte, Sevilla einen → Cádiz gewinnt.</li><li><strong>Skins:</strong> Jedes Loch ist zunächst einen Skin wert. Bei Gleichstand wird der Skin zum nächsten Loch übertragen. Gewinnt ein Team das nächste Loch, erhält es alle angesammelten Skins. Beispiel: Loch 1 geteilt, Loch 2 geteilt, Cádiz gewinnt Loch 3 → Cádiz erhält 3 Skins. Nicht entschiedene Skins am Ende bleiben offen. Das Team mit mehr gewonnenen Skins gewinnt das Zusatzspiel.</li><li><strong>Keine:</strong> Wird kein Zusatzspiel gespielt, verteilt die App die 3 Zusatzspielpunkte automatisch mit 1,5 : 1,5 auf beide Teams.</li></ul><p class="note">Diese Beschreibungen gelten für die <strong>aktuell programmierte App-Wertung</strong>. Sie sind nicht in allen Punkten identisch mit offiziellen oder üblichen Spielform-Varianten. Vor dem Turnier sollten sie mit eurer Ausschreibung abgestimmt werden.</p><h3>7. Datensicherung</h3><p>Unter „Datensicherung“ kannst du eine JSON-Sicherung herunterladen oder Ergebnisse als CSV exportieren. Die Cloud-Synchronisation umfasst derzeit die <strong>Lochscores</strong>. Handicaps, Platzdaten, Teams und Flights werden noch nicht vollständig zwischen den Geräten synchronisiert. Eine JSON-Sicherung regelmäßig aufbewahren.</p></div>`}
+function backup(){return `<div class="panel"><h2>Lokale Datensicherung</h2>${cloudPanel()}<p>Alle erfassten Ergebnisse, Spielernamen, Handicap-Indizes, Teams, Flights, Platzdaten und Runden können nachträglich geändert werden. Automatisch berechnete Wertungen aktualisieren sich nach dem Speichern.</p><div class="actions"><button class="btn" onclick="undoLast()">↶ Letzte gespeicherte Änderung rückgängig</button></div><p>Lokale Sicherungen bleiben verfügbar. Cloud-Synchronisation für Lochscores kann unten eingerichtet werden.</p><div class="actions"><button class="btn primary" onclick="exportData()">JSON-Sicherung herunterladen</button><button class="btn" onclick="exportCSV()">Ergebnisse als CSV</button></div><label>Sicherung wiederherstellen <input type="file" accept=".json,application/json" onchange="importData(this)"></label><p class="note">Der Import ersetzt die Daten auf diesem Gerät. Bei aktivierter Cloud-Verbindung werden Lochscores über die Supabase-Funktion übertragen. Andere Änderungen (Spieler, HCP, Plätze, Flights) bleiben vorerst lokal.</p><div class="actions"><button class="btn danger" onclick="if(confirm('Wirklich alle Daten zurücksetzen?')){db=initial();save();render()}">Alle Daten zurücksetzen</button></div></div>`}function download(name,data,type){let blob=new Blob([data],{type}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function exportData(){download('andalusien-golf-cup-backup.json',JSON.stringify(db,null,2),'application/json')}function exportCSV(){let rows=[['Runde','Platz','Spieler','Team','Brutto-Stableford','Netto-Stableford','Schläge']];db.rounds.forEach((round,i)=>db.players.forEach(p=>{let s=calc(p.id,i);if(s)rows.push([i+1,round.course,p.name,p.team,s.gross,s.net??'',s.strokes])}));download('andalusien-ergebnisse.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')}function importData(input){let f=input.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.players)||x.players.length!==10||!Array.isArray(x.rounds)||x.rounds.length!==6||x.rounds.some(r=>!Array.isArray(r.holes)||r.holes.length!==18||typeof r.scores!=='object'))throw Error('Ungültiges Format');if(confirm('Bestehende Daten durch diese Sicherung ersetzen?')){db=x;save();render()}}catch(e){alert('Sicherung konnte nicht importiert werden: '+e.message)}};reader.readAsText(f)}
+const CLOUD_URL='https://izusrkwcitddphagufof.supabase.co';
+const GOLF_SESSION_KEY='andalusien-v44-session-demo-1506';
+let golfSession=null;
+try{const saved=JSON.parse(localStorage.getItem(GOLF_SESSION_KEY)||'null');if(saved&&typeof saved.token==='string'&&/^[0-9a-f]{64}$/.test(saved.token)&&saved.expiresAt>Date.now()&&(saved.role==='admin'||(saved.role==='player'&&typeof saved.player_name==='string'&&saved.player_name.length>0)))golfSession=saved;}catch{}
+
+// Testmodul 4.8: einseitiger PDF-Druckdialog, keine Änderung an Cloud oder Wertung.
+
+// Matchplay-Testmodul: lokale Daten; Berechtigungen müssen vor Cloud-Einsatz serverseitig geprüft werden.
+let mpRound=0;
+function mpStore(ri){const rd=db.rounds[ri];if(!rd.matchplay)rd.matchplay={pairs:[],format:'halves',counted:false};rd.matchplay.format='halves';return rd.matchplay}
+function mpName(id){return pById(id)?.name||'–'}
+function mpCanEdit(pair){return true} // Testversion 1.5: jedes Match frei erfassbar
+function mpHcp(id,ri){const p=pById(id);return p?courseHcp(p,db.rounds[ri]):null}
+function mpData(pair,ri){const a=mpHcp(pair.a,ri),b=mpHcp(pair.b,ri);if(a===null||b===null)return null;const n=Math.round(Math.abs(a-b)*.75);return {n,side:a>b?'a':b>a?'b':null}}
+function mpAllowance(pair,ri){const x=mpData(pair,ri);return !x?'Vorgabe offen':!x.n?'Beide 0':mpName(pair[x.side])+' +'+x.n}
+function mpExtra(pair,ri,j){const x=mpData(pair,ri);if(!x||!x.side)return {a:0,b:0};const si=Number(db.rounds[ri].holes[j].si);const n=strokesAllowed(x.n,si);return {a:x.side==='a'?n:0,b:x.side==='b'?n:0}}
+function mpOptions(team,selected){return '<option value="">Spieler wählen</option>'+db.players.filter(p=>p.team===team).map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${html(p.name)}</option>`).join('')}
+function mpSetPair(i,side,value){if(!golfIsAdmin())return;const m=mpStore(mpRound),p=m.pairs[i]||{a:null,b:null,holes:{}};const v=Number(value)||null;if(v&&m.pairs.some((x,j)=>j!==i&&x?.[side]===v)){alert('Dieser Spieler ist bereits zugeordnet.');render();return}p[side]=v;p.holes={};m.pairs[i]=p;save();render()}
+function mpSetCounted(value){if(!golfIsAdmin())return;mpStore(mpRound).counted=value==='yes';save();render()}
+function mpSetHole(i,j,side,value){const p=mpStore(mpRound).pairs[i];if(!p||!p.a||!p.b||!mpCanEdit(p)||!['a','b'].includes(side)||j<0||j>17)return;const v=value===''?'':Number(value);if(v!==''&&(!Number.isInteger(v)||v<1||v>30))return;if(!p.holes)p.holes={};if(!p.holes[j])p.holes[j]={a:'',b:''};p.holes[j][side]=v;save();render()}
+function mpPart(pair,ri,start,end){let diff=0,played=0;for(let j=start;j<end;j++){const h=pair.holes?.[j];if(!h||!Number.isInteger(Number(h.a))||!Number.isInteger(Number(h.b))||h.a===''||h.b===''||Number(h.a)<1||Number(h.b)<1)continue;const ex=mpExtra(pair,ri,j);const a=Number(h.a)-ex.a,b=Number(h.b)-ex.b;diff+=a<b?1:a>b?-1:0;played++}const remaining=end-start-played;const decided=played===end-start||Math.abs(diff)>remaining;const winner=!decided?null:diff>0?'a':diff<0?'b':'tie';return {diff,played,remaining,winner,decided}}
+function mpPartText(x){if(!x.played)return 'Offen';if(x.decided)return x.winner==='tie'?'Geteilt':(x.winner==='a'?'Cádiz ':'Sevilla ')+(x.remaining?Math.abs(x.diff)+'&'+x.remaining:Math.abs(x.diff)+' auf');return (x.diff>0?'Cádiz +':x.diff<0?'Sevilla +':'AS ')+(Math.abs(x.diff)||'')+' ('+x.played+'/9)'}
+function mpPoints(ri){const m=mpStore(ri);let a=0,b=0,finished=0,max=0;for(const p of m.pairs){if(!p?.a||!p?.b)continue;for(const [st,en] of [[0,9],[9,18]]){max++;const x=mpPart(p,ri,st,en);if(!x.decided)continue;finished++;if(x.winner==='a')a++;else if(x.winner==='b')b++;else {a+=.5;b+=.5}}}return {a,b,finished,max}}
+
+function mpPairGrid(p,i,ri){
+ const front=mpPart(p,ri,0,9),back=mpPart(p,ri,9,18),editable=mpCanEdit(p);
+ const hs=db.rounds[ri].holes;
+ const outcome=(x,side)=>!x.decided?'–':x.winner==='tie'?'1':x.winner===side?'2':'0';
+ const resultClass=(x,side)=>x.decided&&x.winner===side?(side==='a'?'mp-cadiz':'mp-sevilla'):'';
+ const total=(side)=>[front,back].reduce((n,x)=>n+(x.decided?(x.winner==='tie'?1:x.winner===side?2:0):0),0);
+ const scoreCell=(side,j)=>{
+   const ex=mpExtra(p,ri,j)[side],h=p.holes?.[j],v=h?.[side]??'';
+   let winner='';
+   if(h&&h.a!==''&&h.b!==''&&h.a!==undefined&&h.b!==undefined&&Number(h.a)>0&&Number(h.b)>0){
+      const extras=mpExtra(p,ri,j),a=Number(h.a)-extras.a,b=Number(h.b)-extras.b;
+      winner=a===b?'mp-tie':((a<b&&side==='a')||(b<a&&side==='b')?(side==='a'?'mp-cadiz':'mp-sevilla'):'');
+   }
+   return `<td class="mp-hole ${golfShotClass(v,hs[j].par)} ${winner} ${ex?'mp-allow':''}" title="Loch ${j+1} · SI ${hs[j].si}${ex?' · '+ex+' Vorgabeschlag':''}">${ex?`<span class="mp-star">★ +${ex}</span>`:''}${editable?`<input aria-label="${html(mpName(p[side]))} Loch ${j+1}" type="number" min="1" max="30" value="${v}" onchange="mpSetHole(${i},${j},'${side}',this.value)">`:(v===''?'–':html(v))}</td>`;
+ };
+ const playerRow=(side)=>`<tr class="${side==='a'?'mp-row-a':'mp-row-b'}"><th class="mp-name">${html(mpName(p[side]))}</th><td>${mpHcp(p[side],ri)??'–'}</td>${Array.from({length:9},(_,j)=>scoreCell(side,j)).join('')}<td class="mp-result ${resultClass(front,side)}">${outcome(front,side)}</td>${Array.from({length:9},(_,j)=>scoreCell(side,j+9)).join('')}<td class="mp-result ${resultClass(back,side)}">${outcome(back,side)}</td><td class="mp-result mp-total">${fmt(total(side))}</td></tr>`;
+ return `<div class="mp-pair"><div class="mp-pair-title">Match ${i+1} · ${html(mpAllowance(p,ri))} <span>Front: ${html(mpPartText(front))} · Back: ${html(mpPartText(back))}</span></div><div class="scroll"><table class="mp-grid"><thead><tr><th>Spieler</th><th>HCP</th>${Array.from({length:9},(_,j)=>`<th>${j+1}</th>`).join('')}<th class="mp-result">1–9</th>${Array.from({length:9},(_,j)=>`<th>${j+10}</th>`).join('')}<th class="mp-result">10–18</th><th class="mp-result">Ges.</th></tr></thead><tbody>${playerRow('a')}${playerRow('b')}</tbody></table></div></div>`;
+}
+function matchplayPage(){
+ const m=mpStore(mpRound),pts=mpPoints(mpRound);
+ const grids=Array.from({length:5},(_,i)=>{
+ const p=m.pairs[i]||{a:null,b:null,holes:{}};
+ return `<div class="panel"><div class="mp-assign"><strong>Paarung ${i+1}</strong><span class="mp-team-a">Cádiz</span>${golfIsAdmin()?`<select aria-label="Cádiz Paarung ${i+1}" onchange="mpSetPair(${i},'a',this.value)">${mpOptions('Cadiz',p.a)}</select>`:html(mpName(p.a))}<span class="mp-team-b">Sevilla</span>${golfIsAdmin()?`<select aria-label="Sevilla Paarung ${i+1}" onchange="mpSetPair(${i},'b',this.value)">${mpOptions('Sevilla',p.b)}</select>`:html(mpName(p.b))}</div>${p.a&&p.b?mpPairGrid(p,i,mpRound):'<p class="muted">Bitte beide Spieler zuordnen.</p>'}</div>`;
+ }).join('');
+ return `<style>
+ .mp-assign{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+ .mp-assign select{max-width:180px}
+ .mp-team-a{color:#1762a1;font-weight:700}.mp-team-b{color:#b43d43;font-weight:700}
+ .mp-pair-title{font-size:13px;font-weight:700;margin:7px 0}.mp-pair-title span{font-weight:400;color:#53675d}
+ .mp-grid{border-collapse:collapse;min-width:1050px;width:100%;font-size:11px;table-layout:fixed}
+ .mp-grid th,.mp-grid td{padding:4px 2px;text-align:center;border:1px solid #d5e0d9}
+ .mp-grid .mp-name{min-width:92px;width:92px;text-align:left;padding-left:7px;white-space:nowrap}
+ .mp-grid th:nth-child(2){width:37px}.mp-grid .mp-hole{min-width:39px;width:39px;position:relative}
+ .mp-grid input{width:32px!important;min-width:0!important;padding:5px 1px!important;text-align:center;font-size:12px}
+ .mp-grid .mp-result{min-width:43px;width:43px;background:#e1eee5;font-weight:700}
+ .mp-grid .mp-total{font-size:14px}
+ .mp-grid .mp-cadiz{background:#c9e2f8!important;color:#164e80}
+ .mp-grid .mp-sevilla{background:#f8d5d8!important;color:#8c2834}
+ .mp-grid .mp-tie{background:#edf1ee}
+ .mp-grid .mp-allow{outline:2px solid #21864c;outline-offset:-2px}
+ .mp-grid .mp-star{display:block;color:#126034;font-size:9px;font-weight:800;white-space:nowrap}
+ .mp-grid .mp-row-a .mp-name{border-left:4px solid #2778bd}
+ .mp-grid .mp-row-b .mp-name{border-left:4px solid #c4474e}
+ </style><div class="panel"><h2>⛳ Matchplay · 2 × 9 Löcher</h2><p class="note">Pro Paarung: Spieler untereinander, dann HCP, Löcher 1–9, Ergebnis, Löcher 10–18, Ergebnis und Gesamtpunkte. <b>Blau</b> = gewonnenes Loch Cádiz, <b>Rot</b> = gewonnenes Loch Sevilla; ★ und grüner Rahmen kennzeichnen Vorgabeschläge. Pro Neun-Loch-Match: Sieg 1, geteilt je ½ Punkt.</p><label>Spieltag <select onchange="mpRound=+this.value;render()">${opts(db.rounds.map((rd,i)=>[i,(i+1)+' · '+rd.course]),mpRound)}</select></label>${golfIsAdmin()?`<label>Teamwertung <select onchange="mpSetCounted(this.value)">${opts([['no','Außer Konkurrenz'],['yes','Wertungsrelevant (noch nicht in Gesamtwertung)']],m.counted?'yes':'no')}</select></label>`:''}<p><b>Matchpunkte:</b> <span class="mp-team-a">Cádiz ${fmt(pts.a*2)}</span> : <span class="mp-team-b">${fmt(pts.b*2)} Sevilla</span> · ${pts.finished} von ${pts.max} Teilmatches entschieden.</p><button class="btn primary" onclick="exportMatchplayPdf()">📄 Matchplay-PDF anzeigen / speichern</button><p class="muted">Testversion 1.5: Alle Matchplay-Scores sind frei bearbeitbar. Die Ergebnisse werden nur lokal gespeichert; ein Cloud-Abgleich fehlt noch.</p></div>${grids}`;
+}
+function exportMatchplayPdf(){const ri=mpRound,m=mpStore(ri),pts=mpPoints(ri);const trs=Array.from({length:5},(_,i)=>{const p=m.pairs[i]||{},f=p.a&&p.b?mpPart(p,ri,0,9):null,b=p.a&&p.b?mpPart(p,ri,9,18):null;return `<tr><td>${i+1}</td><td>${html(mpName(p.a))}</td><td>${p.a?mpHcp(p.a,ri)??'–':'–'}</td><td>${html(mpAllowance(p,ri))}</td><td>${p.b?mpHcp(p.b,ri)??'–':'–'}</td><td>${html(mpName(p.b))}</td><td>${f?html(mpPartText(f)):'–'}</td><td>${b?html(mpPartText(b)):'–'}</td></tr>`}).join('');const doc=`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Matchplay Tag ${ri+1}</title><style>@page{size:A4 landscape;margin:12mm}body{font:12px Arial;color:#173b2a}h1{text-align:center;color:#17613c}h2{font-size:15px;background:#dcefe1;padding:8px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #c8dccc;padding:9px;text-align:left}th{background:#dcefe1}.total{font-size:18px;font-weight:bold;text-align:center;padding:20px}.muted{text-align:center;color:#50695a}</style></head><body><h1>ANDALUSIEN GOLF CUP · MATCHPLAY</h1><p class="muted">Spieltag ${ri+1} · ${html(db.rounds[ri].course)} · Front Nine (1–9) und Back Nine (10–18) · ${m.counted?'Wertungsrelevant (Testmarkierung)':'Außer Konkurrenz'}</p><h2>Cádiz gegen Sevilla</h2><table><thead><tr><th>#</th><th>Cádiz</th><th>HCP</th><th>¾-Vorgabe</th><th>HCP</th><th>Sevilla</th><th>1–9</th><th>10–18</th></tr></thead><tbody>${trs}</tbody></table><div class="total">Cádiz ${fmt(pts.a)} : ${fmt(pts.b)} Sevilla</div><p class="muted">${pts.finished} von ${pts.max} Teilmatches entschieden · 1 Punkt je Neun-Loch-Match, geteilt je ½ · Vorgaben nach SI</p>
+
+
+
+<style id="agc-score-compact-v159">
+/* Nur Scorekarten-OCR: Bedienelemente kompakt, Spieler 1 sofort erreichbar. */
+#photo:has(img)>button{font-size:11px!important;padding:4px 7px!important}
+#birdiesPanel{margin-top:3px!important}
+#birdiesPanel>label{display:inline-flex!important;align-items:center;gap:7px;margin:3px 8px 3px 0!important;font-size:12px}
+#birdiesPanel>label select{min-height:35px!important;padding:4px 7px!important}
+#birdiesPanel>#ocrLayoutAdjust{margin:2px 0!important}
+#birdiesPanel>#ocrLayoutAdjust .actions{margin:3px 0!important}
+#birdiesPanel>.actions{display:inline-flex!important;vertical-align:middle;margin:3px 0!important}
+#birdiesPanel>.actions button{min-height:35px!important;padding:5px 9px!important;font-size:12px}
+#birdiesPanel>p.note{display:none!important}
+#agcScoreCompactToolbar{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:4px 0!important;padding:4px 0;border-top:1px solid #e1e9e2;border-bottom:1px solid #e1e9e2}
+#agcScorePlayerNav{display:flex;flex:1 1 190px;gap:4px;margin:0!important;flex-wrap:nowrap}
+#agcScorePlayerNav button{flex:1 1 0;min-width:0;min-height:35px!important;padding:5px 4px!important;font-size:12px!important;white-space:nowrap}
+#agcScoreCompactToolbar>button{flex:1 1 210px;min-height:35px!important;padding:5px 8px!important;font-size:12px!important;line-height:1.2}
+#ocrLiveTables>#ocrLiveProgress{margin:3px 0!important;font-size:12px}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section{margin:4px 0!important;padding:8px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>h3{margin:0 0 4px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>button{display:none!important}
+#ocrLiveTables>p[role=status]{margin:3px 0!important}
+@media(min-width:650px){#agcScoreCompactToolbar{flex-wrap:nowrap}#agcScoreCompactToolbar>button{flex:0 1 270px}}
+@media(max-width:430px){#agcScoreCompactToolbar>button{flex-basis:100%}#agcScorePlayerNav{flex-basis:100%}}
+</style>
+
+<style id="agc-confirmation-colors-v1513">
+#ocrLiveTables section>button.agc-approved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important}
+#agcScoreCompactToolbar>button.agc-ready{background:#12552e!important;color:#fff!important}
+#agcScoreCompactToolbar>button.agc-saved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important;opacity:1!important}
+#photo:has(img)>img{max-height:var(--agc-score-image-height,430px)!important;object-fit:contain!important}
+#photo[data-image-size="0"]>img{max-height:230px!important}
+#photo[data-image-size="1"]>img{max-height:430px!important}
+#photo[data-image-size="2"]>img{max-height:750px!important}
+</style>
+<style id="agc-ocr-review-reliability-v1514">
+.agc-ocr-image-preview{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #c9dcd0;border-radius:9px;padding:8px;margin:6px 0 12px;box-shadow:0 2px 6px #0001}
+.agc-ocr-image-preview img{max-height:min(32vh,300px)!important}
+#ocrLiveTables section>button.agc-approved:disabled,#ocrLiveTables section>button.agc-approved{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button.agc-saved:disabled{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button:disabled:not(.agc-saved){opacity:.55}
+</style>
+</body></html>`;const w=window.open('','_blank');if(!w){alert('Bitte Pop-ups erlauben.');return}w.document.open();w.document.write(doc);w.document.close();w.focus()}
+
+function dailyPdfPage(){return `<div class="panel"><h2>📄 Tagesergebnis als PDF · Testversion</h2><p>Brutto und Netto werden unabhängig sortiert. Der Export enthält alle regulären Spieler, Team-Tagespunkte und den kumulierten Stand. Zählspiel zeigt Schläge (Netto = Schläge minus Spielvorgabe); Stableford zeigt Stablefordpunkte.</p><label>Spieltag<select id="pdfRound">${db.rounds.map((r,i)=>`<option value="${i}">${i+1}. ${html(r.course)}</option>`).join('')}</select></label><p><button class="btn primary" onclick="exportDailyPdf()">📄 Vorschau anzeigen</button></p><p class="muted">In der Vorschau auf „Drucken / Als PDF sichern“ tippen und im Druckdialog „Als PDF speichern“ wählen. Es wird nichts an einen Drucker gesendet. Matchplay-Paarungswertungen werden weiterhin separat behandelt.</p></div><div id="agcPdfPreview" hidden></div>`}
+function exportDailyPdf(){
+ const ri=Number(el('pdfRound').value),r=db.rounds[ri];
+ const people=db.players.filter(p=>p.name.toLowerCase()!=='gast');
+ const fmtScore=v=>v===null||v===undefined?'–':String(v).replace('.',',');
+ const makeRanking=(type)=>{
+  const pp=placementPoints(ri,type);
+  const list=people.map(p=>({p,score:rankingScore(p.id,ri,type),pts:pp[p.id]}));
+  list.sort((a,b)=>a.score==null?1:b.score==null?-1:(lowerWins(ri)?a.score-b.score:b.score-a.score));
+  let rank=0,prev=null;
+  return list.map((x,i)=>{if(x.score!=null&&x.score!==prev){rank=i+1;prev=x.score}
+   return `<tr><td>${x.score==null?'–':rank}</td><td>${html(x.p.name)}</td><td>${html(x.p.team==='Cadiz'?'Cádiz':'Sevilla')}</td><td class="num">${fmtScore(x.score)}</td><td class="num">${fmtScore(x.pts)}</td></tr>`}).join('');
+ };
+ let sums={Cadiz:0,Sevilla:0};for(let i=0;i<=Math.min(ri,4);i++){const t=teamPoints(i);sums.Cadiz+=t.Cadiz;sums.Sevilla+=t.Sevilla}
+ const today=ri<5?teamPoints(ri):{Cadiz:0,Sevilla:0};
+ const sheet=`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Andalusien Golf Cup – Tag ${ri+1}</title><style>
+ @page{size:A4 portrait;margin:11mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#173b2a;margin:0;font-size:10px}h1{text-align:center;font-size:19px;margin:0 0 5px;color:#17613c}header{text-align:center;border-bottom:2px solid #17613c;padding-bottom:9px;margin-bottom:12px}.sub{font-size:11px;color:#4c705b}.tables{display:grid;grid-template-columns:1fr 1fr;gap:12px}h2{font-size:12px;margin:0 0 6px;background:#e2f1e7;padding:7px;color:#17613c}table{width:100%;border-collapse:collapse;table-layout:auto}th,td{padding:5px 3px;border-bottom:1px solid #cfe2d4;text-align:left}th{font-size:9px;background:#edf7ef}td.num,th.num{text-align:right}section{break-inside:avoid}.team{margin-top:15px}.team table{font-size:12px}.team td,.team th{padding:9px 10px}.note{font-size:9px;color:#557363;margin-top:12px}footer{margin-top:15px;text-align:center;color:#63806c;font-size:9px}@media screen{body{max-width:210mm;margin:25px auto;padding:11mm;box-shadow:0 0 12px #aaa}}@media print{.noprint{display:none!important}} header{background:#f0f8f2} .team h2{background:#cfe9d7} .team tbody tr:last-child{background:#f0f8f2} @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+ </style></head><body><header><h1>ANDALUSIEN GOLF CUP</h1><div class="sub">Tagesergebnis · Spieltag ${ri+1} · ${html(r.course)}</div><div class="sub">${html(roundFormat(ri))} · Brutto & Netto</div></header><div class="tables"><section><h2>Bruttowertung</h2><table><thead><tr><th>Rang</th><th>Spieler</th><th>Team</th><th class="num">${roundFormat(ri)==='Zählspiel'?'Schläge':'Stbf.'}</th><th class="num">Pkt.</th></tr></thead><tbody>${makeRanking('gross')}</tbody></table></section><section><h2>Nettowertung</h2><table><thead><tr><th>Rang</th><th>Spieler</th><th>Team</th><th class="num">${roundFormat(ri)==='Zählspiel'?'Schläge':'Stbf.'}</th><th class="num">Pkt.</th></tr></thead><tbody>${makeRanking('net')}</tbody></table></section></div><section class="team"><h2>${ri===5?'Abschluss-Teamevent (separat)':'Mannschaftsergebnis'}</h2><table><thead><tr><th>Team</th><th class="num">Tagespunkte</th><th class="num">Gesamtstand</th></tr></thead><tbody><tr><td>Cádiz</td><td class="num">${fmtScore(ri<5?today.Cadiz:null)}</td><td class="num">${fmtScore(sums.Cadiz)}</td></tr><tr><td>Sevilla</td><td class="num">${fmtScore(ri<5?today.Sevilla:null)}</td><td class="num">${fmtScore(sums.Sevilla)}</td></tr></tbody></table></section><p class="note">Rangpunkte: 8 · 6 · 5 · 4 · 3 · 2 · 1 · 0 · 0; bei Gleichstand geteilt. Nur vollständige Scorekarten sind platziert. ${ri===5?'Spieltag 6 ist derzeit nicht Teil der Teamwertung.':''} Die Tagespunkte enthalten die bisherige Zusatzspielwertung.</p><footer>Andalusien Golf Cup · Testexport 4.8 · Grün</footer><div class="noprint" style="text-align:center;margin-top:20px"><button onclick="window.print()" style="padding:12px 25px">Als PDF speichern / drucken</button></div>
+<style id="agc-train-navigation-style">
+#agcTrainPhotoBox{position:sticky;top:0;z-index:20;background:#fff;padding:4px 0;border-bottom:1px solid #dfe7df}
+#agcTrainPhotoBox .agc-train-img{max-height:32dvh;margin:4px auto}
+#agcTrainPlayerNav{position:sticky;top:0;z-index:21;display:flex;gap:6px;background:#fff;padding:9px 0;flex-wrap:wrap}
+#agcTrainPlayerNav button{flex:1 1 75px;padding:9px 5px}
+#ocrLiveTables section[hidden]{display:none!important}
+</style>
+<script>
+function agcTrainShowPlayer(index){
+ const sections=[...document.querySelectorAll('#ocrLiveTables section')];
+ if(!sections.length)return;
+ const i=Math.max(0,Math.min(index,sections.length-1));
+ sections.forEach((section,j)=>{section.hidden=j!==i});
+ document.querySelectorAll('#agcTrainPlayerNav button').forEach((button,j)=>{
+  button.classList.toggle('primary',j===i);
+  button.setAttribute('aria-pressed',String(j===i));
+ });
+ const message=document.getElementById('agcTrainPlayerStatus');
+ if(message)message.textContent='Spieler '+(i+1)+' von '+sections.length+' bearbeiten';
+}
+function agcTrainPlayerNavigation(){
+ const live=document.getElementById('ocrLiveTables');
+ if(!live)return;
+ const sections=[...live.querySelectorAll('section')];
+ if(!sections.length)return;
+ let nav=document.getElementById('agcTrainPlayerNav');
+ if(!nav){
+  nav=document.createElement('div');
+  nav.id='agcTrainPlayerNav';
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Spieler wechseln');
+  live.parentNode.insertBefore(nav,live);
+ }
+ nav.replaceChildren();
+ sections.forEach((_,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='btn';
+  button.textContent='Spieler '+(i+1);
+  button.onclick=()=>agcTrainShowPlayer(i);
+  nav.appendChild(button);
+ });
+ let status=document.getElementById('agcTrainPlayerStatus');
+ if(!status){
+  status=document.createElement('p');
+  status.id='agcTrainPlayerStatus';status.className='muted';
+  nav.after(status);
+ }
+ agcTrainShowPlayer(0);
+}
+<\/script>
+<style id="agc-score-compact-v159">
+/* Nur Scorekarten-OCR: Bedienelemente kompakt, Spieler 1 sofort erreichbar. */
+#photo:has(img)>button{font-size:11px!important;padding:4px 7px!important}
+#birdiesPanel{margin-top:3px!important}
+#birdiesPanel>label{display:inline-flex!important;align-items:center;gap:7px;margin:3px 8px 3px 0!important;font-size:12px}
+#birdiesPanel>label select{min-height:35px!important;padding:4px 7px!important}
+#birdiesPanel>#ocrLayoutAdjust{margin:2px 0!important}
+#birdiesPanel>#ocrLayoutAdjust .actions{margin:3px 0!important}
+#birdiesPanel>.actions{display:inline-flex!important;vertical-align:middle;margin:3px 0!important}
+#birdiesPanel>.actions button{min-height:35px!important;padding:5px 9px!important;font-size:12px}
+#birdiesPanel>p.note{display:none!important}
+#agcScoreCompactToolbar{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:4px 0!important;padding:4px 0;border-top:1px solid #e1e9e2;border-bottom:1px solid #e1e9e2}
+#agcScorePlayerNav{display:flex;flex:1 1 190px;gap:4px;margin:0!important;flex-wrap:nowrap}
+#agcScorePlayerNav button{flex:1 1 0;min-width:0;min-height:35px!important;padding:5px 4px!important;font-size:12px!important;white-space:nowrap}
+#agcScoreCompactToolbar>button{flex:1 1 210px;min-height:35px!important;padding:5px 8px!important;font-size:12px!important;line-height:1.2}
+#ocrLiveTables>#ocrLiveProgress{margin:3px 0!important;font-size:12px}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section{margin:4px 0!important;padding:8px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>h3{margin:0 0 4px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>button{display:none!important}
+#ocrLiveTables>p[role=status]{margin:3px 0!important}
+@media(min-width:650px){#agcScoreCompactToolbar{flex-wrap:nowrap}#agcScoreCompactToolbar>button{flex:0 1 270px}}
+@media(max-width:430px){#agcScoreCompactToolbar>button{flex-basis:100%}#agcScorePlayerNav{flex-basis:100%}}
+</style>
+
+<style id="agc-confirmation-colors-v1513">
+#ocrLiveTables section>button.agc-approved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important}
+#agcScoreCompactToolbar>button.agc-ready{background:#12552e!important;color:#fff!important}
+#agcScoreCompactToolbar>button.agc-saved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important;opacity:1!important}
+#photo:has(img)>img{max-height:var(--agc-score-image-height,430px)!important;object-fit:contain!important}
+#photo[data-image-size="0"]>img{max-height:230px!important}
+#photo[data-image-size="1"]>img{max-height:430px!important}
+#photo[data-image-size="2"]>img{max-height:750px!important}
+</style>
+<style id="agc-ocr-review-reliability-v1514">
+.agc-ocr-image-preview{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #c9dcd0;border-radius:9px;padding:8px;margin:6px 0 12px;box-shadow:0 2px 6px #0001}
+.agc-ocr-image-preview img{max-height:min(32vh,300px)!important}
+#ocrLiveTables section>button.agc-approved:disabled,#ocrLiveTables section>button.agc-approved{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button.agc-saved:disabled{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button:disabled:not(.agc-saved){opacity:.55}
+</style>
+</body></html>`;
+ const w=window.open('','_blank');if(!w){alert('Bitte Pop-ups für diese Seite erlauben.');return}w.document.open();w.document.write(sheet);w.document.close();w.focus();
+}
+
+function renderLogin(message=''){
+ el('tabs').innerHTML='';
+ el('view').innerHTML=`<div class="panel" style="max-width:520px;margin:32px auto"><h2>🔐 Andalusien Golf Cup · Anmeldung</h2><p>Administrator: Admin-Code direkt eingeben. Spieler: gemeinsamen Code eingeben und anschließend Namen und PIN auswählen.</p><label>Zugangscode<input id="golfLoginCode" type="password" autocomplete="off" style="width:100%"></label><label>Supabase Publishable Key<input id="golfLoginKey" type="text" autocomplete="off" style="width:100%" placeholder="sb_publishable_..." value="${html(localStorage.getItem(CLOUD_KEY_STORAGE)||'')}"></label><div class="actions"><button class="btn primary" onclick="golfPrepareLogin()">Weiter</button></div><div id="golfPlayerStep" class="hide"><label>Dein Name<select id="golfLoginPlayer" style="width:100%"></select></label><label>Persönliche PIN (2 Ziffern)<input id="golfLoginPin" type="password" inputmode="numeric" maxlength="2" pattern="[0-9]{2}" autocomplete="off" style="width:100%"></label><div class="actions"><button class="btn primary" onclick="golfLogin()">Als Spieler anmelden</button></div></div><p id="golfLoginStatus" role="status">${html(message)}</p><p class="note">Die Sitzung gilt bis zu 30 Tage. Zugangscode und PIN werden nicht gespeichert.</p></div>`;
+}
+async function golfAccessRequest(body,key){
+ const response=await fetch(CLOUD_URL+'/functions/v1/golf-access',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify(body)});
+ let data;try{data=await response.json()}catch{throw Error('Ungültige Serverantwort (HTTP '+response.status+').')}
+ return {response,data};
+}
+function golfAcceptLogin(data,key){
+ if(data.valid!==true||!['admin','player'].includes(data.role)||!(/^[0-9a-f]{64}$/).test(data.token||''))throw Error('Anmeldung fehlgeschlagen. Bitte Zugangsdaten prüfen.');
+ localStorage.setItem(CLOUD_KEY_STORAGE,key);
+ golfSession={token:data.token,role:data.role,player_id:data.role==='player'?data.player_id:null,player_name:data.role==='player'?data.player_name:null,expiresAt:Date.now()+Math.min(Number(data.expires_in)||2592000,2592000)*1000};
+ localStorage.setItem(GOLF_SESSION_KEY,JSON.stringify(golfSession));render();loadCloud();
+}
+async function golfPrepareLogin(){
+ const code=el('golfLoginCode').value,key=el('golfLoginKey').value.trim(),status=el('golfLoginStatus');
+ if(!code||!key.startsWith('sb_publishable_')){status.textContent='Bitte Zugangscode und Publishable Key eingeben.';return;}
+ status.textContent='Zugang wird geprüft …';
+ try{
+  // Zuerst direkte Anmeldung versuchen: Ein gültiger Admin-Code benötigt keine Spielerauswahl.
+  const login=await golfAccessRequest({code},key);
+  if(login.response.ok && login.data.valid===true && login.data.role==='admin'){
+   golfAcceptLogin(login.data,key);return;
+  }
+  // Ein Spielercode benötigt zusätzlich Namen und PIN; deshalb danach die Spielerliste abrufen.
+  const {response,data}=await golfAccessRequest({action:'list_players',code},key);
+  if(!response.ok)throw Error(data.error||'Zugangscode ungültig oder Spielerliste nicht verfügbar.');
+  if(!Array.isArray(data.players)||!data.players.length)throw Error('Keine Spieler verfügbar.');
+  const players=data.players.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.toLowerCase()!=='gast');
+  el('golfLoginPlayer').innerHTML=players.map(p=>`<option value="${html(p.id)}">${html(p.name)}</option>`).join('');
+  el('golfPlayerStep').classList.remove('hide');
+  status.textContent='Bitte deinen Namen auswählen und die persönliche PIN eingeben.';
+ }catch(e){status.textContent=e.message||'Verbindung fehlgeschlagen.';}
+}
+async function golfLogin(){
+ const code=el('golfLoginCode').value,key=el('golfLoginKey').value.trim(),player_id=el('golfLoginPlayer')?.value,pin=el('golfLoginPin')?.value,status=el('golfLoginStatus');
+ if(!player_id||!/^[0-9]{2}$/.test(pin||'')){status.textContent='Bitte Spieler und zweistellige PIN eingeben.';return;}
+ status.textContent='PIN wird geprüft …';
+ try{const {response,data}=await golfAccessRequest({code,player_id,pin},key);
+ if(!response.ok)throw Error(data.error||'PIN oder Zugangscode ungültig.');
+ if(data.role!=='player')throw Error('Unerwartete Anmeldung.');
+ golfAcceptLogin({...data,player_id,player_name:el('golfLoginPlayer').selectedOptions[0]?.textContent?.trim()},key);
+ }catch(e){status.textContent=e.message||'Anmeldung fehlgeschlagen.';}
+}
+function golfLogout(){localStorage.removeItem(GOLF_SESSION_KEY);golfSession=null;renderLogin('Du bist abgemeldet.');}
+
+const CLOUD_KEY_STORAGE='andalusien-v42-publishable-key';
+let cloudPlayers={},cloudRounds={},cloudRevisions={},cloudBusy=false,cloudWriteBusy=false,cloudMute=false,cloudStatus='Noch nicht verbunden';
+function cloudPanel(){
+ const key=localStorage.getItem(CLOUD_KEY_STORAGE)||'';
+ return `<div class="panel" style="background:#edf6f0"><h3>☁️ Supabase-Synchronisation</h3><p>Angemeldet als: ${html(golfSession?.role==='admin'?'Administrator':'Spieler')} · <button class="btn" onclick="golfLogout()">Abmelden</button></p><p>Projekt: ${CLOUD_URL}</p>
+ <label>Publishable Key (beginnt mit sb_publishable_) <input id="cloudKey" type="text" autocomplete="off" style="width:100%" value="${html(key)}" placeholder="sb_publishable_..."></label>
+ <div class="actions"><button class="btn primary" onclick="connectCloud()">Verbinden und Cloud-Daten laden</button><button class="btn" onclick="loadCloud()">Jetzt aktualisieren</button></div>
+ <p id="cloudStatus">${html(cloudStatus)}</p><p class="note">Nur Lochscores werden synchronisiert. Vor der ersten Verbindung bitte eine JSON-Sicherung herunterladen. Keine Secret- oder Service-Role-Keys eintragen.</p></div>`;
+}
+function setCloudStatus(s){cloudStatus=s;for(const id of ['cloudStatus','scoreCloudStatus']){const node=el(id);if(node)node.textContent=s}}
+async function cloudRequest(payload){
+ const key=localStorage.getItem(CLOUD_KEY_STORAGE);
+ if(!key)throw Error('Publishable Key fehlt.');
+ const res=await fetch(CLOUD_URL+'/functions/v1/golf-sync',{
+ method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},
+ body:JSON.stringify({...payload,token:golfSession?.token})});
+ let data;try{data=await res.json()}catch{throw Error('Serverantwort ist kein JSON (HTTP '+res.status+').')}
+ if(!res.ok||data.error)throw Error(data.error?.message||data.error||data.message||'HTTP '+res.status);
+ return data;
+}
+async function connectCloud(){
+ const k=el('cloudKey')?.value.trim();
+ if(!k||!k.startsWith('sb_publishable_')){alert('Bitte den Publishable Key eingeben, der mit sb_publishable_ beginnt.');return}
+ localStorage.setItem(CLOUD_KEY_STORAGE,k);await loadCloud();
+}
+function cloudArray(data,one,many){return Array.isArray(data[many])?data[many]:Array.isArray(data.data?.[many])?data.data[many]:[]}
+async function loadCloud(){
+ if(cloudWriteBusy)return;
+ if(cloudBusy){setCloudStatus('Eine Aktualisierung läuft bereits.');return;}
+ cloudBusy=true;setCloudStatus('Verbinde …');
+ try{
+  const data=await cloudRequest({action:'load'});
+  const players=cloudArray(data,'player','players'),rounds=cloudArray(data,'round','rounds'),scores=cloudArray(data,'score','scores');
+  if(!Array.isArray(scores))throw Error('Cloud-Antwort enthält keine gültige Score-Liste.');
+  if(!players.length||!rounds.length)throw Error('Cloud-Antwort enthält keine Spieler oder Runden.');
+  cloudPlayers={};cloudRounds={};cloudRevisions={};
+  for(const p of db.players){const remote=players.find(x=>String(x.name||'').toLowerCase()===p.name.toLowerCase());if(remote)cloudPlayers[p.id]=remote.id}
+  for(let i=0;i<db.rounds.length;i++){const remote=rounds.find(x=>String(x.course||x.course_name||x.name||'').trim().toLowerCase()===db.rounds[i].course.trim().toLowerCase());if(remote)cloudRounds[i]=remote.id}
+  if(Object.keys(cloudRounds).length!==db.rounds.length)throw Error('Nicht alle Golfplätze konnten eindeutig zugeordnet werden. Lokale Daten bleiben unverändert.');
+  if(Object.keys(cloudPlayers).length!==db.players.length)throw Error('Nicht alle Spieler konnten eindeutig zugeordnet werden. Lokale Daten bleiben unverändert.');
+  // The cloud is authoritative for all synced player/round hole scores.
+  // Clear stale local scores first, otherwise cloud deletions reappear on this device.
+  cloudMute=true;
+  for(let ri=0;ri<db.rounds.length;ri++){
+   if(!cloudRounds[ri])continue;
+   for(const p of db.players){
+    if(!cloudPlayers[p.id])continue;
+    delete db.rounds[ri].scores[p.id];
+   }
+  }
+  for(const sc of scores){
+   const pid=Object.keys(cloudPlayers).find(id=>cloudPlayers[id]===sc.player_id);
+   const ri=Object.keys(cloudRounds).find(id=>cloudRounds[id]===sc.round_id);
+   const hole=Number(sc.hole_number??sc.hole);
+   if(pid&&ri!==undefined&&hole>=1&&hole<=18){
+    const a=db.rounds[ri].scores[pid]||Array(18).fill('');
+    a[hole-1]=sc.strokes??'';db.rounds[ri].scores[pid]=a;
+    cloudRevisions[`${ri}:${pid}:${hole}`]=sc.revision??0;
+   }
+  }
+  localStorage.setItem(KEY,JSON.stringify(db));cloudMute=false;render();
+  setCloudStatus(`Aktualisierung erfolgreich: ${players.length} Spieler, ${rounds.length} Runden, ${scores.length} Lochscores. Jens Loch 1: ${db.rounds[0].scores[7]?.[0]??'leer'} (Runde 1).`);
+ }catch(e){cloudMute=false;setCloudStatus('Verbindung fehlgeschlagen: '+e.message)}
+ finally{cloudBusy=false}
+}
+async function sendCloudScore(ri,pid,hole,strokes){
+ if(!cloudPlayers[pid]||!cloudRounds[ri])return;
+ const k=`${ri}:${pid}:${hole}`;
+ try{
+  const result=await cloudRequest({action:'save_score',player_id:cloudPlayers[pid],round_id:cloudRounds[ri],
+   hole_number:hole,strokes:Number(strokes),expected_revision:cloudRevisions[k]??0,changed_by:'Golf Cup 4.4 Test'});
+  cloudRevisions[k]=result.revision??result.score?.revision??cloudRevisions[k]+1;
+  setCloudStatus('Loch '+hole+' synchronisiert.');
+ }catch(e){setCloudStatus('Speichern fehlgeschlagen: '+e.message+' – bitte Cloud neu laden.')}
+}
+
+// Im Vordergrund alle 10 Sekunden den Datenbankstand abrufen.
+// Keine Hintergrundschreibvorgänge; während Eingaben oder Schreibvorgängen nicht neu zeichnen.
+setInterval(()=>{
+ if(!golfSession||!localStorage.getItem(CLOUD_KEY_STORAGE)||cloudBusy||cloudWriteBusy||document.hidden)return;
+ if(document.activeElement?.matches('input,textarea,select'))return;
+ loadCloud();
+},10000);
+window.addEventListener('focus',()=>{if(golfSession&&!cloudWriteBusy)loadCloud()});
+
+// Version 1.5 – Turnierwertung, Regelwerk und Lochergebnis-Farben.
+function golfShotClass(value,par){
+ if(value===''||value===null||value===undefined||!Number.isFinite(Number(value))||Number(value)<1)return '';
+ const delta=Number(value)-Number(par);
+ return delta<=-2?'shot-eagle':delta===-1?'shot-birdie':delta===0?'shot-par':delta===1?'shot-bogey':delta===2?'shot-double':'shot-over';
+}
+function golfLegend(){return '<div class="shot-legend"><span class="shot-eagle">Eagle −2 oder besser</span><span class="shot-birdie">Birdie −1</span><span class="shot-par">Par</span><span class="shot-bogey">Bogey +1</span><span class="shot-double">Doppelbogey +2</span><span class="shot-over">+3 oder mehr</span></div>'}
+function golfIsMatchRound(ri){return ri===2 && db.rounds[ri]?.format==='Matchplay'}
+function golfMatchIndividual(ri){const out={};const pairs=mpStore(ri).pairs;
+ for(const pair of pairs){if(!pair?.a||!pair?.b)continue;const full=mpPart(pair,ri,0,18);
+ // Only a decided 18-hole result earns individual replacement points.
+ if(!full.decided)continue;
+ out[pair.a]=full.winner==='a'?4:full.winner==='tie'?2:0;
+ out[pair.b]=full.winner==='b'?4:full.winner==='tie'?2:0;
+ }return out;
+}
+const golfOriginalPlacement=placementPoints;
+placementPoints=function(ri,type){if(golfIsMatchRound(ri)&&(type==='gross'||type==='net'))return golfMatchIndividual(ri);return golfOriginalPlacement(ri,type)};
+teamPoints=function(ri){
+ if(golfIsMatchRound(ri)){
+ const p=mpPoints(ri);return {Cadiz:p.a*2,Sevilla:p.b*2,parts:[{name:'Matchplay · 1–9 und 10–18 (je 2 Punkte)',ap:p.a*2,bp:p.b*2}]};
+ }
+ const totals={Cadiz:0,Sevilla:0},parts=[];
+ for(const type of ['gross','net']){
+ const points=placementPoints(ri,type),sums={Cadiz:0,Sevilla:0};
+ for(const p of db.players.filter(p=>p.name.toLowerCase()!=='gast'))sums[p.team]+=(points[p.id]||0);
+ totals.Cadiz+=sums.Cadiz;totals.Sevilla+=sums.Sevilla;
+ parts.push({name:type==='gross'?'Brutto-Platzierung':'Netto-Platzierung',ap:sums.Cadiz,bp:sums.Sevilla});
+ }
+ // The separate 10 team points are assigned to the winning team based on gross+net placement totals.
+ const a=totals.Cadiz,b=totals.Sevilla;
+ const ta=a>b?10:a===b?5:0,tb=b>a?10:a===b?5:0;
+ totals.Cadiz+=ta;totals.Sevilla+=tb;
+ parts.push({name:'Teamwertung (10 Punkte)',ap:ta,bp:tb});
+ return {...totals,parts};
+};
+const golfOriginalScorecard=scorecard;
+scorecard=function(){return golfOriginalScorecard()+golfLegend()};
+const golfOriginalMatchPage=matchplayPage;
+matchplayPage=function(){let s=golfOriginalMatchPage();const pts=mpPoints(mpRound);
+ s=s.replace('Pro Neun-Loch-Match: Sieg 1, geteilt je ½ Punkt.', 'Pro Neun-Loch-Match: Sieg 2, geteilt je 1 Punkt. Einzel-Ersatzpunkte für das gesamte Match: Sieg 4 Brutto + 4 Netto, Remis je 2, Niederlage 0.');
+ s=s.replace('Cádiz ${fmt(pts.a)}', 'Cádiz ${fmt(pts.a*2)}').replace('${fmt(pts.b)} Sevilla','${fmt(pts.b*2)} Sevilla');
+ s=s.replace('Wertungsrelevant (noch nicht in Gesamtwertung)','Wertungsrelevant (in Gesamtwertung)');
+ return s+golfLegend();
+};
+const golfOriginalExportMP=exportMatchplayPdf;
+// PDF export uses the current page; visible tournament rules below remain authoritative.
+const golfOriginalOverview=overview;
+overview=function(){
+ const main={Cadiz:0,Sevilla:0};
+ const rows=db.rounds.slice(0,5).map((rd,i)=>{
+  const t=teamPoints(i);
+  main.Cadiz+=t.Cadiz;main.Sevilla+=t.Sevilla;
+  return [i+1,html(rd.course),html(rd.format||'Zählspiel'),fmt(t.Cadiz)+' : '+fmt(t.Sevilla),t.parts.map(p=>html(p.name)+': '+fmt(p.ap??0)+'–'+fmt(p.bp??0)).join('<br>')];
+ });
+ const last=db.rounds[5],finalTeam=last?teamPoints(5):{Cadiz:0,Sevilla:0,parts:[]};
+ const finalParts=(finalTeam.parts||[]).map(p=>html(p.name)+': '+fmt(p.ap??0)+'–'+fmt(p.bp??0)).join('<br>');
+ return `<div class="grid"><div class="panel"><h2>🔵 Cádiz · Team-Pokal</h2><div class="score blue">${fmt(main.Cadiz)}</div>Spieltage 1–5</div><div class="panel"><h2>🔴 Sevilla · Team-Pokal</h2><div class="score red">${fmt(main.Sevilla)}</div>Spieltage 1–5</div></div><div class="panel"><h2>🏆 Team-Pokal · Spieltage 1–5</h2>${table(['Tag','Platz','Modus','Cádiz : Sevilla','Teilwertungen'],rows)}<p class="note">Nur die ersten fünf Tage zählen für den Team-Pokal. Matchplay-Ersatzpunkte gehören ausschließlich in die Einzelranglisten und werden nicht als zusätzliche Teampunkte gezählt.</p></div><div class="panel"><h2>⛳ Abschluss-Teamevent · Tag 6 (separat)</h2><p><strong>${html(last?.course||'Tag 6')}</strong> · ${html(last?.format||'Zählspiel')}</p><div class="grid"><div><h3>🔵 Cádiz</h3><div class="score blue">${fmt(finalTeam.Cadiz)}</div></div><div><h3>🔴 Sevilla</h3><div class="score red">${fmt(finalTeam.Sevilla)}</div></div></div><p>${finalParts}</p><p class="note"><strong>Diese Punkte werden nicht zum Team-Pokal addiert.</strong> Die Mannschaften bleiben Cádiz und Sevilla. Ein Matchplay-Event erfordert fünf vollständige Paarungen und zehn anwesende Spieler einschließlich eines gegebenenfalls eingesetzten Gastes.</p></div><div class="panel"><h2>Spielplan</h2>${table(['Runde','Platz','Modus','Wertung'],db.rounds.map((rd,i)=>[i+1,html(rd.course),html(rd.format||'Zählspiel'),i<5?'Team-Pokal':'Separates Teamevent']))}</div>`;
+};
+// Matchplay results are replacement entries in the individual lists, not gross/net scores.
+const golfOriginalRules=rules;
+rules=function(){return `<div class="panel"><h2>📘 Turnierregularien · Andalusien Golf Cup</h2>
+<h3>1. Teilnehmer und Mannschaften</h3><p>Zwei feste Mannschaften, Cádiz und Sevilla, mit je fünf Spielern. Der Gast nimmt nicht an der regulären Einzel-Rangpunktvergabe teil. Gespielt wird von gelben Abschlägen.</p>
+<h3>2. Spieltage und Plätze</h3><p><strong>Team-Pokal: ausschließlich Spieltage 1–5. Tag 6 ist ein eigenständiges Teamevent mit unveränderten Teams Cádiz und Sevilla; seine Teampunkte fließen nicht in den Team-Pokal ein. Die Einzelwertung bleibt Best 5 aus 6.</strong></p><p>Sechs Spieltage: Alcaidesa Links, El Paraíso, Los Naranjos, Calanova, La Reserva und Cabopino. Der Spielmodus wird je Spieltag festgelegt; ein Matchplay-Tag ersetzt an diesem Tag das Zählspiel.</p>
+<h3>3. Zählspiel – Einzelwertung</h3><p>Brutto und Netto werden getrennt nach Stableford bewertet. Rangpunkte je Spieltag: 8, 6, 5, 4, 3, 2, 1, 0, 0; Summe jeweils 29 Punkte. Bei Gleichstand werden die Rangpunkte der betroffenen Plätze gleichmäßig geteilt. Für die Gesamt-Einzelwertung zählen die besten fünf der sechs Spieltage.</p>
+<h3>4. Zählspiel – Teamwertung</h3><p>Die Brutto-Rangpunkte und Netto-Rangpunkte der Teammitglieder werden addiert (29 + 29 = 58 Punkte). Weitere 10 Teampunkte gehen an die Mannschaft mit der höheren Summe aus Brutto- und Netto-Rangpunkten; bei Gleichstand 5:5. Insgesamt werden 68 Punkte pro normalem Spieltag verteilt.</p>
+<h3>5. Matchplay – Lochspiel</h3><p>Fünf Einzelduelle Cádiz gegen Sevilla. Die ersten neun Löcher und die zweiten neun Löcher werden als separate Abschnitte gewertet. Je Abschnitt erhält das siegreiche Team 2 Punkte, bei Unentschieden jedes Team 1 Punkt, bei Niederlage 0. Je Spieler sind damit maximal 4 Teampunkte möglich, insgesamt 20 Teampunkte pro Matchplay-Spieltag.</p>
+<h3>6. Matchplay-Ersatzpunkte für Einzelranglisten</h3><p>Das Gesamtergebnis über 18 Löcher liefert ausschließlich zur Integration in die Einzel-Gesamtwertung Ersatzpunkte: Sieg = 4 Punkte für die Brutto- und zugleich 4 für die Nettorangliste; Unentschieden = jeweils 2; Niederlage = jeweils 0. Dies sind <strong>keine echten Brutto-/Nettowertungen</strong>. Sie werden nicht zusätzlich zur Matchplay-Teamwertung addiert.</p>
+<h3>7. Vorgaben</h3><p>Die Matchplay-Darstellung nutzt 75 % der Differenz der Spielvorgaben; Vorgabeschläge werden nach Stroke Index (SI) verteilt und mit ★ markiert. CR, Slope, Loch-Par und SI sind vor Spielbeginn zu prüfen. Die Berechnung der Vorgaben ist eine Turnierfestlegung.</p>
+<h3>8. Kennzeichnung aller Lochergebnisse</h3>${golfLegend()}<p>Farben beziehen sich immer auf die tatsächliche Schlagzahl relativ zum Loch-Par (nicht auf Netto-Schläge). Bei drei oder mehr Schlägen über Par erscheint eine zusätzliche Kategorie.</p>
+<h3>9. Erfassung, Datenschutz und Datensicherung</h3><p>In der Testversion 1.5 sind die lokalen Eingabebeschränkungen deaktiviert: Matchplay-Scores und Paarungen können unabhängig von der Spielerzuordnung bearbeitet werden. Matchplay-Daten werden derzeit lokal gespeichert und sind noch nicht cloud-synchronisiert. JSON-Sicherungen sind deshalb vor einem Gerätewechsel erforderlich. Die serverseitige Durchsetzung der Zugriffsrechte für Matchplay ist noch nicht implementiert.</p>
+</div>`};
+
+// Correct daily printable reports for all six rounds, including matchplay without gross/net scores.
+exportDailyPdf=function(){
+ const ri=Number(el('pdfRound').value),rd=db.rounds[ri],isMP=golfIsMatchRound(ri);
+ const people=db.players.filter(p=>p.name.trim().toLowerCase()!=='gast');
+ const fmtN=v=>v==null?'–':String(Math.round(v*100)/100).replace('.',',');
+ const team=teamPoints(ri);let sums={Cadiz:0,Sevilla:0};
+ for(let i=0;i<=Math.min(ri,4);i++){const t=teamPoints(i);sums.Cadiz+=t.Cadiz;sums.Sevilla+=t.Sevilla}
+ const makeRanking=(type)=>{
+  const points=placementPoints(ri,type);
+  const arr=people.map(p=>({p,score:isMP?null:rankingScore(p.id,ri,type),pts:points[p.id]}));
+  if(isMP)arr.sort((a,b)=>(b.pts??-1)-(a.pts??-1));
+  else arr.sort((a,b)=>{const av=rankingScore(a.p.id,ri,type),bv=rankingScore(b.p.id,ri,type);if(av==null)return bv==null?0:1;if(bv==null)return -1;return roundFormat(ri)==='Zählspiel'?av-bv:bv-av;});
+  return arr.map((x,i)=>`<tr><td>${x.pts==null?'–':i+1}</td><td>${html(x.p.name)}</td><td>${html(x.p.team)}</td><td>${isMP?'Matchplay':fmtN(x.score)}</td><td>${fmtN(x.pts)}</td></tr>`).join('');
+ };
+ const css='body{font-family:Arial,sans-serif;color:#173b2a;margin:24px}h1{text-align:center;color:#17613c}h2{background:#e2f1e8;padding:9px}table{width:100%;border-collapse:collapse;margin-bottom:20px}td,th{border-bottom:1px solid #c8d8cf;padding:7px;text-align:left}th{background:#edf4ee}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note{font-size:12px;color:#52675a}@media print{button{display:none}}';
+ const subtitle=isMP?'Matchplay · Ersatzpunkte für Einzelranglisten (keine Brutto-/Nettowertung)':html(rd.format)+' · Brutto & Netto';
+ const content=`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Andalusien Golf Cup Tag ${ri+1}</title><style>${css}</style></head><body><h1>ANDALUSIEN GOLF CUP</h1><p style="text-align:center">Tag ${ri+1} · ${html(rd.course)}<br>${subtitle}</p><div class="two"><section><h2>${isMP?'Einzel-Ersatzpunkte (Bruttoliste)':'Bruttowertung'}</h2><table><tr><th>Rang</th><th>Spieler</th><th>Team</th><th>${isMP?'Modus':'Ergebnis'}</th><th>Pkt.</th></tr>${makeRanking('gross')}</table></section><section><h2>${isMP?'Einzel-Ersatzpunkte (Nettoliste)':'Nettowertung'}</h2><table><tr><th>Rang</th><th>Spieler</th><th>Team</th><th>${isMP?'Modus':'Ergebnis'}</th><th>Pkt.</th></tr>${makeRanking('net')}</table></section></div><h2>Mannschaftsergebnis</h2><table><tr><th>Team</th><th>Tagespunkte</th><th>${ri===5?'Team-Pokal (Tag 1–5)':'Gesamtstand Team-Pokal'}</th></tr><tr><td>Cádiz</td><td>${fmtN(team.Cadiz)}</td><td>${fmtN(sums.Cadiz)}</td></tr><tr><td>Sevilla</td><td>${fmtN(team.Sevilla)}</td><td>${fmtN(sums.Sevilla)}</td></tr></table><p class="note">${isMP?'Matchplay: Teamwertung ausschließlich aus den Ergebnissen der zwei Neun-Loch-Abschnitte; Ersatzpunkte erscheinen nur in Einzelranglisten.':'Rangpunkte: 8, 6, 5, 4, 3, 2, 1, 0, 0; Gleichstände geteilt. Zusatz-Teamwertung 10 Punkte.'} Gast HCP 10: außerhalb der Rangpunkte.</p><footer>Andalusien Golf Cup · Version 1.5.15 · Sitzungsfix und OCR</footer><button onclick="print()">Drucken / Als PDF speichern</button>
+<style id="agc-train-navigation-style">
+#agcTrainPhotoBox{position:sticky;top:0;z-index:20;background:#fff;padding:4px 0;border-bottom:1px solid #dfe7df}
+#agcTrainPhotoBox .agc-train-img{max-height:32dvh;margin:4px auto}
+#agcTrainPlayerNav{position:sticky;top:0;z-index:21;display:flex;gap:6px;background:#fff;padding:9px 0;flex-wrap:wrap}
+#agcTrainPlayerNav button{flex:1 1 75px;padding:9px 5px}
+#ocrLiveTables section[hidden]{display:none!important}
+</style>
+<script>
+function agcTrainShowPlayer(index){
+ const sections=[...document.querySelectorAll('#ocrLiveTables section')];
+ if(!sections.length)return;
+ const i=Math.max(0,Math.min(index,sections.length-1));
+ sections.forEach((section,j)=>{section.hidden=j!==i});
+ document.querySelectorAll('#agcTrainPlayerNav button').forEach((button,j)=>{
+  button.classList.toggle('primary',j===i);
+  button.setAttribute('aria-pressed',String(j===i));
+ });
+ const message=document.getElementById('agcTrainPlayerStatus');
+ if(message)message.textContent='Spieler '+(i+1)+' von '+sections.length+' bearbeiten';
+}
+function agcTrainPlayerNavigation(){
+ const live=document.getElementById('ocrLiveTables');
+ if(!live)return;
+ const sections=[...live.querySelectorAll('section')];
+ if(!sections.length)return;
+ let nav=document.getElementById('agcTrainPlayerNav');
+ if(!nav){
+  nav=document.createElement('div');
+  nav.id='agcTrainPlayerNav';
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Spieler wechseln');
+  live.parentNode.insertBefore(nav,live);
+ }
+ nav.replaceChildren();
+ sections.forEach((_,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='btn';
+  button.textContent='Spieler '+(i+1);
+  button.onclick=()=>agcTrainShowPlayer(i);
+  nav.appendChild(button);
+ });
+ let status=document.getElementById('agcTrainPlayerStatus');
+ if(!status){
+  status=document.createElement('p');
+  status.id='agcTrainPlayerStatus';status.className='muted';
+  nav.after(status);
+ }
+ agcTrainShowPlayer(0);
+}
+<\/script>
+<style id="agc-score-compact-v159">
+/* Nur Scorekarten-OCR: Bedienelemente kompakt, Spieler 1 sofort erreichbar. */
+#photo:has(img)>button{font-size:11px!important;padding:4px 7px!important}
+#birdiesPanel{margin-top:3px!important}
+#birdiesPanel>label{display:inline-flex!important;align-items:center;gap:7px;margin:3px 8px 3px 0!important;font-size:12px}
+#birdiesPanel>label select{min-height:35px!important;padding:4px 7px!important}
+#birdiesPanel>#ocrLayoutAdjust{margin:2px 0!important}
+#birdiesPanel>#ocrLayoutAdjust .actions{margin:3px 0!important}
+#birdiesPanel>.actions{display:inline-flex!important;vertical-align:middle;margin:3px 0!important}
+#birdiesPanel>.actions button{min-height:35px!important;padding:5px 9px!important;font-size:12px}
+#birdiesPanel>p.note{display:none!important}
+#agcScoreCompactToolbar{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:4px 0!important;padding:4px 0;border-top:1px solid #e1e9e2;border-bottom:1px solid #e1e9e2}
+#agcScorePlayerNav{display:flex;flex:1 1 190px;gap:4px;margin:0!important;flex-wrap:nowrap}
+#agcScorePlayerNav button{flex:1 1 0;min-width:0;min-height:35px!important;padding:5px 4px!important;font-size:12px!important;white-space:nowrap}
+#agcScoreCompactToolbar>button{flex:1 1 210px;min-height:35px!important;padding:5px 8px!important;font-size:12px!important;line-height:1.2}
+#ocrLiveTables>#ocrLiveProgress{margin:3px 0!important;font-size:12px}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section{margin:4px 0!important;padding:8px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>h3{margin:0 0 4px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>button{display:none!important}
+#ocrLiveTables>p[role=status]{margin:3px 0!important}
+@media(min-width:650px){#agcScoreCompactToolbar{flex-wrap:nowrap}#agcScoreCompactToolbar>button{flex:0 1 270px}}
+@media(max-width:430px){#agcScoreCompactToolbar>button{flex-basis:100%}#agcScorePlayerNav{flex-basis:100%}}
+</style>
+
+<style id="agc-confirmation-colors-v1513">
+#ocrLiveTables section>button.agc-approved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important}
+#agcScoreCompactToolbar>button.agc-ready{background:#12552e!important;color:#fff!important}
+#agcScoreCompactToolbar>button.agc-saved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important;opacity:1!important}
+#photo:has(img)>img{max-height:var(--agc-score-image-height,430px)!important;object-fit:contain!important}
+#photo[data-image-size="0"]>img{max-height:230px!important}
+#photo[data-image-size="1"]>img{max-height:430px!important}
+#photo[data-image-size="2"]>img{max-height:750px!important}
+</style>
+<style id="agc-ocr-review-reliability-v1514">
+.agc-ocr-image-preview{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #c9dcd0;border-radius:9px;padding:8px;margin:6px 0 12px;box-shadow:0 2px 6px #0001}
+.agc-ocr-image-preview img{max-height:min(32vh,300px)!important}
+#ocrLiveTables section>button.agc-approved:disabled,#ocrLiveTables section>button.agc-approved{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button.agc-saved:disabled{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button:disabled:not(.agc-saved){opacity:.55}
+</style>
+</body></html>`;
+ const target=el('agcPdfPreview');
+ if(!target){alert('Vorschaubereich fehlt. Bitte die Tages-PDF-Seite neu öffnen.');return;}
+ const bodyMatch=content.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+ if(!bodyMatch){alert('Die Tagesauswertung konnte nicht dargestellt werden.');return;}
+ const report=bodyMatch[1].replace(/<button\b[^>]*>[\s\S]*?<\/button>/gi,'');
+ target.hidden=false;
+ target.innerHTML=`<div class="actions agc-preview-actions"><button class="btn primary" type="button" onclick="agcPrintPreview()">🖨️ Drucken / Als PDF sichern</button><button class="btn" type="button" onclick="document.getElementById('agcPdfPreview').hidden=true">Vorschau schließen</button></div><article id="agcPrintableReport" class="agc-print-report">${report}</article>`;
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+const golfOriginalRanking=ranking;
+ranking=function(){return golfOriginalRanking().replaceAll('Einzel Brutto · Best 5 aus 6','Einzel Brutto · Best 5 aus 6 (inkl. Matchplay-Ersatzpunkte)').replaceAll('Einzel Netto · Best 5 aus 6','Einzel Netto · Best 5 aus 6 (inkl. Matchplay-Ersatzpunkte)')};
+// Keep existing user data; do not silently change the previously saved round format.
+const golfStyle=document.createElement('style');golfStyle.textContent=`
+.shot-legend{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;padding:8px 0}
+.shot-legend span{padding:5px 9px;border-radius:12px;font-size:12px;font-weight:750;border:1px solid #aaa}
+.shot-eagle{background:#166a40!important;color:#fff!important}
+.shot-birdie{background:#c9f1d8!important;color:#125b31!important}
+.shot-par{background:#edf1f4!important;color:#364552!important}
+.shot-bogey{background:#ffe5a6!important;color:#754c00!important}
+.shot-double{background:#f8bfc0!important;color:#782028!important}
+.shot-over{background:#e8c5ef!important;color:#5a2366!important}
+.holes td[class*="shot-"] input,.mp-grid td[class*="shot-"] input{background:transparent!important;color:inherit!important;font-weight:800;border:1px solid currentColor!important}
+`;document.head.appendChild(golfStyle);
+
+if(!localStorage.getItem(KEY)){db=JSON.parse(document.getElementById('golfDemoData').textContent);save()}
+if(!db.players.some(p=>p.name.trim().toLowerCase()==='gast')){
+ db.players.push({id:Math.max(0,...db.players.map(p=>Number(p.id)||0))+1,name:'Gast',hcp:10,team:''});
+}
+const formats=['Zählspiel','Stableford','Matchplay','Zählspiel','Stableford','Zählspiel'];
+const challengesFixed=['Bestball','Nassau','Matchplay','Sixes','Skins','Bestball'];
+db.rounds.forEach((rd,i)=>{rd.format=formats[i];rd.challenge=challengesFixed[i]});
+const guest=db.players.find(p=>p.name.trim().toLowerCase()==='gast');guest.hcp=10;guest.team="";
+save();
+// Keine Demo-Sitzung erzwingen: die zuvor aus localStorage wiederhergestellte echte Sitzung beibehalten.
+// Initialdarstellung erfolgt erst nach Registrierung der neuen Oberfläche.
+
+// Sichtbares Feedback auch bei sehr kurzen Fingertipps; keine Änderungen an der Cloud-Logik.
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b&&!b.disabled)b.classList.add('pressed')});
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{const b=e.target.closest('button');if(b)setTimeout(()=>b.classList.remove('pressed'),110)});
+
+/* 1.5.1 UI prototype: read-only additions; no changes to cloud/storage or score entry. */
+const agcBaseOverview=overview;
+overview=function(){
+ const actions=`<div class="panel agc-home"><h2>⛳ Schnellzugriff</h2><div class="agc-quick"><button class="btn primary" onclick="tab='Scorekarte';render()">✏️ Score eingeben</button><button class="btn" onclick="tab='Ranglisten';render()">🏅 Ranglisten</button><button class="btn" onclick="tab='Highlights';render()">🐦 Highlights</button><button class="btn" onclick="tab='Tagesrückblick';render()">📰 Tagesrückblick</button></div><p class="muted">Direkt zu den wichtigsten Funktionen. Team-Pokal und Abschlussevent findest du in der Übersicht darunter.</p></div>`;
+ return actions+agcBaseOverview();
+};
+function agcStats(ri){
+ const rd=db.rounds[ri];if(!rd)return [];
+ return db.players.filter(p=>p.name.toLowerCase()!=='gast').map(p=>{
+  const a=rd.scores?.[p.id]||[];let eagle=0,birdie=0,par=0,bogey=0,double=0,other=0,valid=0;
+  for(let i=0;i<18;i++){
+   const n=Number(a[i]),h=rd.holes?.[i];if(!h||a[i]==null||a[i]===''||!Number.isInteger(n)||n<1)continue;
+   valid++;const diff=n-Number(h.par);
+   if(diff<=-2)eagle++;else if(diff===-1)birdie++;else if(diff===0)par++;else if(diff===1)bogey++;else if(diff===2)double++;else other++;
+  }
+  return {p,eagle,birdie,par,bogey,double,other,valid};
+ });
+}
+function agcHighlights(){
+ let all=db.players.filter(p=>p.name.toLowerCase()!=='gast').map(p=>({p,eagle:0,birdie:0,par:0,bogey:0,double:0,valid:0}));
+ db.rounds.forEach((_,i)=>agcStats(i).forEach(st=>{const x=all.find(v=>v.p.id===st.p.id);if(x)for(const k of ['eagle','birdie','par','bogey','double','valid'])x[k]+=st[k]}));
+ all.sort((a,b)=>b.eagle-a.eagle||b.birdie-a.birdie||a.p.name.localeCompare(b.p.name));
+ return `<div class="panel"><h2>🐦 Birdie- und Eagle-Challenge</h2><p class="muted">Wochenstatistik aus gespeicherten Lochergebnissen. Keine zusätzlichen Team- oder Ranglistenpunkte. Unvollständige Karten sind entsprechend gekennzeichnet.</p>${table(['Spieler','Eagle+','Birdies','Pars','Bogeys','Doppelbogeys','Erfasste Löcher'],all.map(x=>[html(x.p.name),x.eagle,x.birdie,x.par,x.bogey,x.double,x.valid+' / 108']))}</div><div class="panel"><h2>Statistik je Spieltag</h2><label>Spieltag <select id="agcStatRound" onchange="document.getElementById('agcStatTable').innerHTML=agcStatTable(+this.value)">${opts(db.rounds.map((rd,i)=>[i,(i+1)+' · '+rd.course]),0)}</select></label><div id="agcStatTable">${agcStatTable(0)}</div></div>`;
+}
+function agcStatTable(ri){return table(['Spieler','Eagle+','Birdies','Pars','Bogeys','Doppelbogeys','Löcher'],agcStats(ri).sort((a,b)=>b.eagle-a.eagle||b.birdie-a.birdie).map(x=>[html(x.p.name),x.eagle,x.birdie,x.par,x.bogey,x.double,x.valid+'/18']));}
+function agcRecap(){return `<div class="panel"><h2>📰 Automatischer Tagesrückblick</h2><label>Spieltag <select id="agcRecapRound" onchange="document.getElementById('agcRecapContent').innerHTML=agcRecapDay(+this.value)">${opts(db.rounds.map((rd,i)=>[i,(i+1)+' · '+rd.course]),0)}</select></label><div id="agcRecapContent">${agcRecapDay(0)}</div></div>`;}
+function agcRecapDay(ri){
+ const rd=db.rounds[ri],stats=agcStats(ri),completed=stats.filter(x=>x.valid===18),birds=stats.reduce((n,x)=>n+x.birdie,0),eagles=stats.reduce((n,x)=>n+x.eagle,0);
+ const birdLeader=[...stats].sort((a,b)=>b.birdie-a.birdie)[0];
+ const isMp=roundFormat(ri)==='Matchplay';
+ const best=(type)=>{
+  const arr=db.players.filter(p=>p.name.toLowerCase()!=='gast').map(p=>({p,v:rankingScore(p.id,ri,type)})).filter(x=>x.v!=null);
+  arr.sort((a,b)=>roundFormat(ri)==='Zählspiel'?a.v-b.v:b.v-a.v);
+  return arr.length?html(arr[0].p.name)+' ('+fmt(arr[0].v)+(roundFormat(ri)==='Zählspiel'?' Schläge':' Punkte')+')':'Noch kein vollständiges Ergebnis';
+ };
+ return `<h3>${html(rd.course)} · ${html(roundFormat(ri))}</h3><p><strong>${completed.length} von ${stats.length}</strong> regulären Scorekarten vollständig erfasst.</p><div class="agc-recap-grid"><div><strong>🐦 Birdies</strong><div class="score">${birds}</div></div><div><strong>🦅 Eagles oder besser</strong><div class="score">${eagles}</div></div></div><p><strong>Birdie-Spitzenreiter:</strong> ${birdLeader&&birdLeader.birdie?html(birdLeader.p.name)+' ('+birdLeader.birdie+')':'Noch keine Birdies erfasst'}</p>${isMp?'<p>Matchplay: Die gesonderte Paarungswertung bleibt im bisherigen Matchplay-Bereich.</p>':`<p><strong>Bestes Brutto:</strong> ${best('gross')}</p><p><strong>Bestes Netto:</strong> ${best('net')}</p>`}<p class="muted">Vorläufiger Rückblick aus vorhandenen Scores. Bei unvollständigen Karten sind Tagesergebnisse noch nicht endgültig.</p>`;
+}
+const agcOriginalRender=render;
+render=function(){
+ if(tab==='Highlights'||tab==='Tagesrückblick'){
+  if(!golfSession){agcOriginalRender();return;}
+  agcOriginalRenderWithSafeTab();return;
+ }
+ agcOriginalRender();agcAddNav();
+};
+function agcAddNav(){const nav=el('tabs');if(!nav||nav.querySelector('.agc-nav'))return;
+ for(const [name,label] of [['Highlights','🐦 Highlights'],['Tagesrückblick','📰 Rückblick']]){
+  const b=document.createElement('button');b.className='agc-nav'+(tab===name?' active':'');b.textContent=label;b.onclick=()=>{tab=name;render()};nav.appendChild(b);
+ }
+}
+function agcOriginalRenderWithSafeTab(){
+ const requested=tab;tab='Übersicht';agcOriginalRender();tab=requested;agcAddNav();
+ el('view').innerHTML=requested==='Highlights'?agcHighlights():agcRecap();
+ for(const b of el('tabs').querySelectorAll('button'))b.classList.toggle('active',b.textContent===(requested==='Highlights'?'🐦 Highlights':'📰 Rückblick'));
+}
+
+function agcPrintPreview(){if(!el('agcPrintableReport')){alert('Bitte zuerst die Vorschau anzeigen.');return;}window.print();}
+// Erst jetzt die neue Navigation und Startseite anzeigen.
+render();
+</script><style id="agc-training-css">
+.agc-train-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.agc-train-grid label{min-width:0}.agc-train-grid input{width:100%;min-height:44px}
+.agc-train-scores{overflow-x:auto}.agc-train-scores table{min-width:390px}
+.agc-train-scores input{width:55px;min-height:44px;text-align:center;font-size:16px}
+.agc-train-img{display:block;max-width:100%;max-height:430px;object-fit:contain;margin:12px auto}
+@media(max-width:480px){.agc-train-grid{grid-template-columns:1fr}}
+</style>
+<script>
+/* Isolierter Korrekturdatensatz: keine Änderung an db, Supabase oder OCR. */
+const AGC_TRAIN_KEY='agc_ocr_training_v1';
+let agcTrainImage=null;
+function agcTrainingLoad(){try{const x=JSON.parse(localStorage.getItem(AGC_TRAIN_KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+function agcTrainingPage(){
+ const n=agcTrainingLoad().length;
+ return `<div class="panel"><h2>🧠 Bilderkennung trainieren · 18Birdies</h2>
+ <p class="note">Hier sammeln wir geprüfte Referenzwerte für 1–4 Spieler. Das trainiert noch kein KI-Modell automatisch. Die Daten bleiben getrennt von Turnierwertungen und Cloud-Synchronisation.</p>
+ <div class="actions"><label>Flightgröße <select id="agcTrainCount" ><option value="1">Single (1 Spieler)</option><option value="2">2er-Flight</option><option value="3" selected>3er-Flight</option><option value="4">4er-Flight</option></select></label>
+ <label>Spieltag / Platz <input id="agcTrainCourse" placeholder="z. B. Alcaidesa Links" autocomplete="off"></label></div>
+ <label>Original-Screenshot <input id="agcTrainFile" type="file" accept="image/*" onchange="agcTrainPhoto(this)"></label>
+ <div id="agcTrainPhotoBox"></div><div class="actions" id="agcTrainImageSizes" role="group" aria-label="Screenshotgröße"><button type="button" class="btn" onclick="agcTrainSetImageSize('small')">Klein</button><button type="button" class="btn primary" onclick="agcTrainSetImageSize('normal')">Normal</button><button type="button" class="btn" onclick="agcTrainSetImageSize('large')">Groß</button></div><div class="actions"><button type="button" class="btn primary" onclick="agcTrainRecognize()">🔍 Screenshot automatisch auslesen</button></div><div id="agcTrainOcrTools" style="display:none"><select id="ocrPlayers"></select><div id="ocrLayoutAdjust"></div></div><div id="agcTrainFixedNav" class="actions" style="display:none" role="group" aria-label="OCR-Spieler wechseln"></div><p id="agcTrainFixedStatus" class="muted"></p><div id="ocrResult" aria-live="polite"></div>
+ <p class="note">Originalbild während der Korrektur sichtbar. Aus Datenschutz- und Speichergründen wird das Bild nicht dauerhaft im Browser gespeichert; bitte das Original für spätere Tests aufbewahren.</p>
+ 
+ <div class="actions"><button class="btn primary" onclick="agcTrainSave()">✓ Scores geprüft – Trainingsbeispiel speichern</button>
+ <button class="btn" onclick="agcTrainExport()">⬇ Trainingsdaten als JSON exportieren</button></div>
+ <p id="agcTrainMessage" role="status" aria-live="polite"></p>
+ <h3>Gespeicherte Beispiele: <span id="agcTrainCountSaved">${n}</span></h3><div id="agcTrainList">${agcTrainListHtml()}</div>
+ <p class="note">Die OCR-Funktion der normalen Scorekarte bleibt unverändert. Später vergleichen wir ihre Ergebnisse mit diesen geprüften Referenzdaten.</p></div>`;
+}
+function agcTrainListHtml(){
+ const a=agcTrainingLoad();
+ if(!a.length)return '<p class="muted">Noch keine Trainingsbeispiele gespeichert.</p>';
+ return a.map((v,i)=>`<div class="actions"><span>${i+1}. ${html(v.course||'Ohne Platz')} · ${v.players.length} Spieler · ${html(v.date||'')}</span><button class="btn" onclick="agcTrainDelete(${i})">Löschen</button></div>`).join('');
+}
+function agcTrainPhoto(input){
+ const f=input.files?.[0],host=document.getElementById('agcTrainPhotoBox');if(!host)return;
+ if(agcTrainImage)URL.revokeObjectURL(agcTrainImage);
+ agcTrainImage=f?URL.createObjectURL(f):null;
+ host.innerHTML=f?`<p><strong>${html(f.name)}</strong></p><img class="agc-train-img" alt="Original-Scorekarte zum Vergleich">`:'';
+ const img=host.querySelector('img');if(img)img.src=agcTrainImage;
+}
+async function agcTrainRecognize(){
+ const file=document.getElementById('agcTrainFile')?.files?.[0];
+ const msg=document.getElementById('agcTrainMessage');
+ if(!file){msg.textContent='Bitte zuerst einen Screenshot auswählen.';return}
+ const count=Number(document.getElementById('agcTrainCount').value);
+ const sel=document.getElementById('ocrPlayers');sel.innerHTML=`<option value="${count}">${count}</option>`;
+ scorePhotoFile=file;
+ const tools=document.getElementById('agcTrainOcrTools');
+ tools.style.display='block';ocrLayoutControls();tools.style.display='none';
+ msg.textContent='Erkennung läuft. Bitte erkannte Zahlen mit dem Bild vergleichen.';
+ const task=recognizeScorecard();
+ agcTrainFixedNavigation();
+ // Im Trainingsmodus darf niemals eine Übernahme in die Turnierdaten möglich sein.
+ document.querySelectorAll('#ocrResult button').forEach(b=>{b.disabled=true;b.hidden=true});
+ await task;
+ agcTrainFixedNavigation();
+ document.querySelectorAll('#ocrResult button').forEach(b=>{b.disabled=true;b.hidden=true});
+ msg.textContent='OCR abgeschlossen oder unterbrochen. Unsichere Zahlen prüfen, dann in die Trainingstabelle übertragen.';
+}
+function agcTrainSave(){
+ const msg=document.getElementById('agcTrainMessage');
+ const file=document.getElementById('agcTrainFile')?.files?.[0];
+ const sections=[...document.querySelectorAll('#ocrLiveTables section')];
+ const count=Number(document.getElementById('agcTrainCount')?.value||3);
+ if(!file||sections.length!==count){msg.textContent='Bitte zuerst den Screenshot automatisch auslesen.';return}
+ const players=[];
+ for(let pi=0;pi<count;pi++){
+  const section=sections[pi];
+  const name=section.querySelector('input[type="text"]')?.value.trim();
+  if(!name){msg.textContent='Bitte den Namen für Spieler '+(pi+1)+' prüfen.';return}
+  const fields=[...section.querySelectorAll('input[type="number"]')].slice(0,18);
+  if(fields.length!==18){msg.textContent='Es fehlen Lochfelder bei Spieler '+(pi+1);return}
+  const strokes=[];
+  for(let i=0;i<18;i++){
+   const raw=fields[i].value.trim();
+   if(raw===''){strokes.push(null);continue}
+   const value=Number(raw);
+   if(!Number.isInteger(value)||value<1||value>30){msg.textContent='Ungültiger Score bei Spieler '+(pi+1)+', Loch '+(i+1);return}
+   strokes.push(value);
+  }
+  players.push({name,strokes});
+ }
+ if(!players.some(x=>x.strokes.some(v=>v!==null))){msg.textContent='Keine ausgelesenen Scores vorhanden.';return}
+ if(!confirm('Geprüfte Scores als Trainingsbeispiel speichern? Turnierdaten werden nicht verändert.'))return;
+ const list=agcTrainingLoad();
+ list.push({schema:1,date:new Date().toISOString(),course:document.getElementById('agcTrainCourse')?.value.trim()||'',imageName:file.name,imageSize:file.size,imageType:file.type,players});
+ try{localStorage.setItem(AGC_TRAIN_KEY,JSON.stringify(list))}catch(e){msg.textContent='Speichern fehlgeschlagen: '+e.message;return}
+ msg.textContent='✓ '+players.length+' Spieler als Trainingsbeispiel gespeichert.';
+ document.getElementById('agcTrainCountSaved').textContent=list.length;
+ document.getElementById('agcTrainList').innerHTML=agcTrainListHtml();
+}
+function agcTrainExport(){
+ const list=agcTrainingLoad();
+ if(!list.length){alert('Noch keine Trainingsbeispiele vorhanden.');return}
+ download('andalusien-18birdies-trainingsdaten.json',JSON.stringify({schema:1,exportedAt:new Date().toISOString(),examples:list},null,2),'application/json');
+}
+function agcTrainDelete(i){
+ if(!confirm('Dieses Trainingsbeispiel wirklich löschen?'))return;
+ const a=agcTrainingLoad();a.splice(i,1);localStorage.setItem(AGC_TRAIN_KEY,JSON.stringify(a));
+ document.getElementById('agcTrainCountSaved').textContent=a.length;
+ document.getElementById('agcTrainList').innerHTML=agcTrainListHtml();
+}
+const agcTrainOldRender=render;
+render=function(){agcTrainOldRender();};
+</script>
+
+<style id="agc-train-navigation-style">
+#agcTrainPhotoBox{position:sticky;top:0;z-index:20;background:#fff;padding:4px 0;border-bottom:1px solid #dfe7df}
+#agcTrainPhotoBox .agc-train-img{max-height:32dvh;margin:4px auto}
+#agcTrainPlayerNav{position:sticky;top:0;z-index:21;display:flex;gap:6px;background:#fff;padding:9px 0;flex-wrap:wrap}
+#agcTrainPlayerNav button{flex:1 1 75px;padding:9px 5px}
+#ocrLiveTables section[hidden]{display:none!important}
+</style>
+<script>
+function agcTrainShowPlayer(index){
+ const sections=[...document.querySelectorAll('#ocrLiveTables section')];
+ if(!sections.length)return;
+ const i=Math.max(0,Math.min(index,sections.length-1));
+ sections.forEach((section,j)=>{section.hidden=j!==i});
+ document.querySelectorAll('#agcTrainPlayerNav button').forEach((button,j)=>{
+  button.classList.toggle('primary',j===i);
+  button.setAttribute('aria-pressed',String(j===i));
+ });
+ const message=document.getElementById('agcTrainPlayerStatus');
+ if(message)message.textContent='Spieler '+(i+1)+' von '+sections.length+' bearbeiten';
+}
+function agcTrainPlayerNavigation(){
+ const live=document.getElementById('ocrLiveTables');
+ if(!live)return;
+ const sections=[...live.querySelectorAll('section')];
+ if(!sections.length)return;
+ let nav=document.getElementById('agcTrainPlayerNav');
+ if(!nav){
+  nav=document.createElement('div');
+  nav.id='agcTrainPlayerNav';
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Spieler wechseln');
+  live.parentNode.insertBefore(nav,live);
+ }
+ nav.replaceChildren();
+ sections.forEach((_,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='btn';
+  button.textContent='Spieler '+(i+1);
+  button.onclick=()=>agcTrainShowPlayer(i);
+  nav.appendChild(button);
+ });
+ let status=document.getElementById('agcTrainPlayerStatus');
+ if(!status){
+  status=document.createElement('p');
+  status.id='agcTrainPlayerStatus';status.className='muted';
+  nav.after(status);
+ }
+ agcTrainShowPlayer(0);
+}
+</script>
+<style id="agc-train-navigation-style">
+#agcTrainPhotoBox{position:sticky;top:0;z-index:20;background:#fff;padding:4px 0;border-bottom:1px solid #dfe7df}
+#agcTrainPhotoBox .agc-train-img{max-height:32dvh;margin:4px auto}
+#agcTrainPlayerNav{position:sticky;top:0;z-index:21;display:flex;gap:6px;background:#fff;padding:9px 0;flex-wrap:wrap}
+#agcTrainPlayerNav button{flex:1 1 75px;padding:9px 5px}
+#ocrLiveTables section[hidden]{display:none!important}
+</style>
+<script>
+function agcTrainShowPlayer(index){
+ const sections=[...document.querySelectorAll('#ocrLiveTables section')];
+ if(!sections.length)return;
+ const i=Math.max(0,Math.min(index,sections.length-1));
+ sections.forEach((section,j)=>{section.hidden=j!==i});
+ document.querySelectorAll('#agcTrainPlayerNav button').forEach((button,j)=>{
+  button.classList.toggle('primary',j===i);
+  button.setAttribute('aria-pressed',String(j===i));
+ });
+ const message=document.getElementById('agcTrainPlayerStatus');
+ if(message)message.textContent='Spieler '+(i+1)+' von '+sections.length+' bearbeiten';
+}
+function agcTrainPlayerNavigation(){
+ const live=document.getElementById('ocrLiveTables');
+ if(!live)return;
+ const sections=[...live.querySelectorAll('section')];
+ if(!sections.length)return;
+ let nav=document.getElementById('agcTrainPlayerNav');
+ if(!nav){
+  nav=document.createElement('div');
+  nav.id='agcTrainPlayerNav';
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Spieler wechseln');
+  live.parentNode.insertBefore(nav,live);
+ }
+ nav.replaceChildren();
+ sections.forEach((_,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='btn';
+  button.textContent='Spieler '+(i+1);
+  button.onclick=()=>agcTrainShowPlayer(i);
+  nav.appendChild(button);
+ });
+ let status=document.getElementById('agcTrainPlayerStatus');
+ if(!status){
+  status=document.createElement('p');
+  status.id='agcTrainPlayerStatus';status.className='muted';
+  nav.after(status);
+ }
+ agcTrainShowPlayer(0);
+}
+</script>
+<style id="agc-train-final-fix">#agcTrainPhotoBox{position:relative!important;top:auto!important}#agcTrainPhotoBox img.agc-train-img{display:block;max-width:100%;height:auto;object-fit:contain}#agcTrainFixedNav{position:sticky;top:0;z-index:50;background:#fff;padding:8px 0;border-bottom:1px solid #dfe7df}#agcTrainFixedNav button{flex:1 1 80px}#agcTrainPlayerNav,#agcTrainPlayerStatus{display:none!important}#ocrLiveTables section[hidden]{display:none!important}</style><script>
+function agcTrainSetImageSize(size){const img=document.querySelector('#agcTrainPhotoBox img');if(!img)return;const heights={small:'24vh',normal:'43vh',large:'75vh'};img.style.setProperty('max-height',heights[size]||heights.normal,'important');img.style.width='auto';img.style.margin='auto';document.querySelectorAll('#agcTrainImageSizes button').forEach((b,i)=>b.classList.toggle('primary',['small','normal','large'][i]===size))}
+function agcTrainFixedNavigation(){const sections=[...document.querySelectorAll('#ocrLiveTables section')];const nav=document.getElementById('agcTrainFixedNav');if(!nav||!sections.length)return;nav.style.display='flex';nav.replaceChildren();sections.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Spieler '+(i+1);b.onclick=()=>agcTrainFixedShow(i);nav.appendChild(b)});agcTrainFixedShow(0)}
+function agcTrainFixedShow(index){const sections=[...document.querySelectorAll('#ocrLiveTables section')];if(!sections.length)return;sections.forEach((section,i)=>section.hidden=i!==index);document.querySelectorAll('#agcTrainFixedNav button').forEach((b,i)=>{b.classList.toggle('primary',i===index);b.setAttribute('aria-pressed',String(i===index))});const status=document.getElementById('agcTrainFixedStatus');if(status)status.textContent='Spieler '+(index+1)+' von '+sections.length+' – Eingaben bleiben beim Wechsel erhalten.'}
+const agcTrainOriginalPhoto=agcTrainPhoto;agcTrainPhoto=function(input){agcTrainOriginalPhoto(input);agcTrainSetImageSize('normal')};
+</script><style id="agc-sticky-photo-v156">#agcTrainPhotoBox{position:sticky!important;top:0!important;z-index:80!important;background:white!important;border-bottom:1px solid #dfe7df;padding:3px 0!important}#agcTrainPhotoBox>p{display:none!important}#agcTrainPhotoBox img.agc-train-img{max-height:32dvh!important;max-width:100%!important;width:auto!important;object-fit:contain!important;margin:0 auto!important}#agcTrainPhotoBox #agcTrainFixedNav{position:static!important;margin:3px 0!important;padding:3px 0!important;border:0!important}#agcTrainPhotoBox #agcTrainFixedNav button{min-height:38px!important;padding:6px!important}@media(max-width:600px){#agcTrainPhotoBox img.agc-train-img{max-height:27dvh!important}}</style><script>const agcStickyOriginalNav=agcTrainFixedNavigation;agcTrainFixedNavigation=function(){agcStickyOriginalNav();const photo=document.getElementById('agcTrainPhotoBox'),nav=document.getElementById('agcTrainFixedNav');if(photo&&nav&&photo.querySelector('img')&&nav.parentElement!==photo)photo.appendChild(nav)};</script><script>
+(function(){
+ function sizeControls(){
+  if(document.querySelector('#agcScoreSizeButtons'))return;
+  const host=document.querySelector('#photo');if(!host||!host.querySelector('img'))return;
+  const bar=document.createElement('div');bar.id='agcScoreSizeButtons';bar.className='actions';
+  [['Klein','230px'],['Normal','430px'],['Groß','750px']].forEach(([name,height])=>{
+   const b=document.createElement('button');b.type='button';b.className='btn'+(name==='Normal'?' primary':'');b.textContent=name;
+   b.onclick=()=>{host.querySelectorAll('img').forEach(img=>{img.style.maxHeight=height;img.style.maxWidth='100%';img.style.objectFit='contain'});bar.querySelectorAll('button').forEach(x=>x.classList.toggle('primary',x===b))};bar.append(b)
+  });host.prepend(bar)
+ }
+ new MutationObserver(sizeControls).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="agc-score-sticky-v158">
+/* Echte Scorekarte: Referenzbild beim Prüfen der OCR-Werte sichtbar halten. */
+#photo:has(img){position:sticky!important;top:0!important;z-index:90!important;background:#fff!important;border:1px solid #dce7df;border-radius:10px;padding:5px!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:5px;box-shadow:0 3px 10px #173f2b18}
+#photo:has(img)>p{display:none!important}
+#photo:has(img)>img{order:0;flex:0 0 100%;width:100%!important;max-width:100%!important;max-height:29dvh!important;object-fit:contain!important;margin:0!important;border:0!important}
+#photo:has(img)>#agcScoreSizeButtons{order:1;display:flex!important;flex:1 1 200px;gap:5px;margin:0!important;min-width:0}
+#agcScoreSizeButtons button{flex:1 1 0;min-width:0;min-height:36px!important;padding:5px 7px!important;font-size:12px}
+#photo:has(img)>button{order:2;min-height:36px!important;padding:5px 8px!important;font-size:12px;white-space:nowrap}
+#birdiesPanel>.actions{margin:5px 0!important}
+#birdiesPanel>.actions button{min-height:39px;padding:7px 11px}
+#birdiesPanel>p.note{margin:5px 0;font-size:12px}
+@media(max-width:600px){#photo:has(img)>img{max-height:25dvh!important}#photo:has(img){padding:3px!important;gap:3px}#agcScoreSizeButtons button,#photo:has(img)>button{min-height:34px!important}}
+</style>
+<script>
+/* Keep the image-size buttons functional while respecting the sticky viewport height. */
+(function(){
+ const originalDraw=drawScorePhoto;
+ drawScorePhoto=function(){originalDraw();const photo=document.getElementById('photo');if(!photo)return;const image=photo.querySelector('img');if(image){image.setAttribute('aria-label','Scorekartenbild bleibt beim Scrollen sichtbar');}}
+})();
+</script>
+<style id="agc-score-compact-v159">
+/* Nur Scorekarten-OCR: Bedienelemente kompakt, Spieler 1 sofort erreichbar. */
+#photo:has(img)>button{font-size:11px!important;padding:4px 7px!important}
+#birdiesPanel{margin-top:3px!important}
+#birdiesPanel>label{display:inline-flex!important;align-items:center;gap:7px;margin:3px 8px 3px 0!important;font-size:12px}
+#birdiesPanel>label select{min-height:35px!important;padding:4px 7px!important}
+#birdiesPanel>#ocrLayoutAdjust{margin:2px 0!important}
+#birdiesPanel>#ocrLayoutAdjust .actions{margin:3px 0!important}
+#birdiesPanel>.actions{display:inline-flex!important;vertical-align:middle;margin:3px 0!important}
+#birdiesPanel>.actions button{min-height:35px!important;padding:5px 9px!important;font-size:12px}
+#birdiesPanel>p.note{display:none!important}
+#agcScoreCompactToolbar{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:4px 0!important;padding:4px 0;border-top:1px solid #e1e9e2;border-bottom:1px solid #e1e9e2}
+#agcScorePlayerNav{display:flex;flex:1 1 190px;gap:4px;margin:0!important;flex-wrap:nowrap}
+#agcScorePlayerNav button{flex:1 1 0;min-width:0;min-height:35px!important;padding:5px 4px!important;font-size:12px!important;white-space:nowrap}
+#agcScoreCompactToolbar>button{flex:1 1 210px;min-height:35px!important;padding:5px 8px!important;font-size:12px!important;line-height:1.2}
+#ocrLiveTables>#ocrLiveProgress{margin:3px 0!important;font-size:12px}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section{margin:4px 0!important;padding:8px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>h3{margin:0 0 4px!important}
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>button{display:none!important}
+#ocrLiveTables>p[role=status]{margin:3px 0!important}
+@media(min-width:650px){#agcScoreCompactToolbar{flex-wrap:nowrap}#agcScoreCompactToolbar>button{flex:0 1 270px}}
+@media(max-width:430px){#agcScoreCompactToolbar>button{flex-basis:100%}#agcScorePlayerNav{flex-basis:100%}}
+</style>
+
+<style id="agc-score-test-fixes-v1512">
+/* Einzelbestätigung wieder sichtbar; ausgeblendete Spieler bleiben verborgen. */
+#ocrLiveTables>div:not(#agcScoreCompactToolbar)>section>button {
+ display:block!important;width:100%;margin-top:12px!important;
+}
+#ocrLiveTables section[hidden]{display:none!important}
+/* Bildhöhe folgt den drei Größenknöpfen, statt durch die Sticky-Regel fixiert zu werden. */
+#photo:has(img)>img {
+ max-height:var(--agc-score-image-height,29dvh)!important;
+ height:auto!important;
+}
+@media(max-width:600px){
+ #photo:has(img)>img {max-height:var(--agc-score-image-height,25dvh)!important}
+}
+</style>
+<script>
+(function(){
+ const observer=new MutationObserver(()=>{
+  const host=document.getElementById('photo'),bar=document.getElementById('agcScoreSizeButtons');
+  if(!host||!bar||bar.dataset.sizeFix==='1')return;
+  bar.dataset.sizeFix='1';
+  const sizes=['230px','430px','750px'];
+  [...bar.querySelectorAll('button')].forEach((button,i)=>{
+   button.onclick=()=>{
+    host.style.setProperty('--agc-score-image-height',sizes[i]);host.dataset.imageSize=String(i);
+    bar.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('primary',i===j));
+   };
+  });
+ });
+ observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="agc-confirmation-colors-v1513">
+#ocrLiveTables section>button.agc-approved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important}
+#agcScoreCompactToolbar>button.agc-ready{background:#12552e!important;color:#fff!important}
+#agcScoreCompactToolbar>button.agc-saved{background:#b7e6c4!important;color:#154e2d!important;border:2px solid #2c8751!important;opacity:1!important}
+#photo:has(img)>img{max-height:var(--agc-score-image-height,430px)!important;object-fit:contain!important}
+#photo[data-image-size="0"]>img{max-height:230px!important}
+#photo[data-image-size="1"]>img{max-height:430px!important}
+#photo[data-image-size="2"]>img{max-height:750px!important}
+</style>
+<style id="agc-ocr-review-reliability-v1514">
+.agc-ocr-image-preview{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #c9dcd0;border-radius:9px;padding:8px;margin:6px 0 12px;box-shadow:0 2px 6px #0001}
+.agc-ocr-image-preview img{max-height:min(32vh,300px)!important}
+#ocrLiveTables section>button.agc-approved:disabled,#ocrLiveTables section>button.agc-approved{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button.agc-saved:disabled{background:#d9f3df!important;color:#18552f!important;border:2px solid #4e9a65!important;opacity:1!important;cursor:default}
+#agcScoreCompactToolbar>button:disabled:not(.agc-saved){opacity:.55}
+</style>
+</body></html>
